@@ -8,7 +8,7 @@
 Tutored is a language coach that explains in the language you already know. Learners chat with Pip, a kiwi coach, about a word, sentence or grammar point, or send a photo of their own word list or textbook page and turn it into a drill. They practise by saying it aloud, writing it down or translating, and every word they learn is kept in their own dictionary with meanings in their language.
 
 
-<figure><img src="../icons/card_tutored.webp" alt="" style="display:block;width:100%;max-width:18rem;height:auto;margin:0 auto;border:1px solid #e3e6ec;border-radius:8px" /><figcaption style="text-align:center;font-size:.85em;color:#5b6270">From a textbook page to practice, explained in the learner's language (from tutored.app).</figcaption></figure>
+<figure class="product-loop"><img src="../icons/loop_tutored.svg" width="400" height="400" alt="" style="display:block;width:100%;max-width:22rem;height:auto;margin:0 auto" /><figcaption style="text-align:center;font-size:.85em;color:#5b6270">How Tutored works, around the language you already know.</figcaption></figure>
 
 ## Platform
 
