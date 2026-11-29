@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="t d">
+<title id="t">One change with Deploybot</title>
+<desc id="d">A cycle of five stages. Ask: any MCP client asks for a change. Plan: from your catalog only. Confirm: nothing changes until you say yes. Deploy: on your hosts. Check: health-gated, and an unhealthy deploy rolls back. In the centre: Deploybot acts as you, and the AI never gets the keys.</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-anchor:middle}
+path{stroke-width:1.5;fill-opacity:.16}
+.num{font-size:10px;font-weight:600;fill:#424e5e}
+.name{font-size:16px;font-weight:600;fill:#171d26}
+.sub{font-size:10.5px;fill:#424e5e}
+.big{font-size:15px;font-weight:600;fill:#171d26}
+.ok{font-size:11px;font-weight:600;fill:#006836}
+</style>
+<path fill="#714ca6" stroke="#714ca6" d="M 94.0 47.2 A 186 186 0 0 1 306.0 47.2 L 261.6 111.3 A 108 108 0 0 0 138.4 111.3 Z"/>
+<text class="num" x="200" y="37">01</text><text class="name" x="200" y="55">Ask</text><text class="sub" x="200" y="71">any MCP client</text>
+<path fill="#3e64b9" stroke="#3e64b9" d="M 312.6 51.9 A 186 186 0 0 1 378.1 253.6 L 303.4 231.1 A 108 108 0 0 0 265.4 114.0 Z"/>
+<text class="num" x="339.8" y="138.6">02</text><text class="name" x="339.8" y="156.6">Plan</text><text class="sub" x="339.8" y="172.6">catalog only</text>
+<path fill="#9d6800" stroke="#9d6800" d="M 375.6 261.3 A 186 186 0 0 1 204.1 386.0 L 202.4 308.0 A 108 108 0 0 0 302.0 235.6 Z"/>
+<text class="num" x="286.4" y="302.9">03</text><text class="name" x="286.4" y="320.9">Confirm</text><text class="sub" x="286.4" y="336.9">you say yes</text>
+<path fill="#2f509c" stroke="#2f509c" d="M 195.9 386.0 A 186 186 0 0 1 24.4 261.3 L 98.0 235.6 A 108 108 0 0 0 197.6 308.0 Z"/>
+<text class="num" x="113.6" y="302.9">04</text><text class="name" x="113.6" y="320.9">Deploy</text><text class="sub" x="113.6" y="336.9">on your hosts</text>
+<path fill="#006836" stroke="#006836" d="M 21.9 253.6 A 186 186 0 0 1 87.4 51.9 L 134.6 114.0 A 108 108 0 0 0 96.6 231.1 Z"/>
+<text class="num" x="60.2" y="138.6">05</text><text class="name" x="60.2" y="156.6">Check</text><text class="sub" x="60.2" y="172.6">health-gated</text>
+<circle cx="200" cy="200" r="98" fill="#f2f5f9" stroke="#d2d8df" stroke-width="1.5"/>
+<text class="big" x="200" y="186">Acts as you.</text>
+<text class="big" x="200" y="206">No keys for the AI.</text>
+<text class="ok" x="200" y="232">Unhealthy?</text>
+<text class="ok" x="200" y="247">Rolled back.</text>
+</svg>

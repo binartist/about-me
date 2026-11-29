@@ -1,13 +1,15 @@
-# Defect Drainer — Agent harness for product defects
+# Defect Drainer — Your bug backlog, fixed by agents and proven before you review
 
 **Period:** August 2026–Present  
 **Ownership:** Founder-led · part of the Agentic SDLC Suite (prove) · closed-source control plane, open-source worker (Apache-2.0)  
 **Role:** Founder / platform engineer  
 **Live:** [defectdrainer.com](https://defectdrainer.com) · **Worker source:** [github.com/more-than-code/defect-drainer-worker](https://github.com/more-than-code/defect-drainer-worker)  
 
-Defect Drainer is an agent harness for fixing product defects: report, harness, prove, pull request, resolve. Screenshots and notes become a durable inventory with evidence. A coding agent then fixes selected defects in isolated git worktrees, and a defect does not close until evidence, verification and an independent review all pass. Pull requests are opened through a GitHub App; merge stays on GitHub with a person. It is a hosted, multi-organization service with Google sign-in, and its jobs run on workers that users host themselves.
+Defect Drainer is an agent harness for fixing product defects: report, harness, prove, pull request, resolve. Screenshots and notes become a durable inventory with evidence. A coding agent then fixes selected defects in isolated git worktrees, and a defect does not close until evidence, verification and an independent review all pass. Pull requests are opened through a GitHub App; merge stays on GitHub with a person. It is a hosted, multi-organization service with Google sign-in, and its jobs run on workers that users host themselves. Testers and customers report without GitHub access, one claim per bug keeps many agents from colliding, and a bug closes only when its proven fix is merged.
 
 The coding agent is a worker inside the harness, not the product. Any MCP-capable agent can do the work, but only Defect Drainer's own checks decide whether it is done.
+
+<figure class="product-loop"><img src="../icons/loop_defect_drainer.svg" width="400" height="400" alt="Defect Drainer loop: Report (people, apps, agents), Start (ours or yours), Fix (own branch), Prove (checks, review, evidence), Ship (a pull request), Learn (gaps filed). Not proven? Held, with the reason. In the centre: one list, proof before done; your agent or ours, the same checks." style="display:block;width:100%;max-width:22rem;height:auto;margin:0 auto" /><figcaption style="text-align:center;font-size:.85em;color:#5b6270">From report to merge (from defectdrainer.com). A fix that is not proven goes back, held with the reason.</figcaption></figure>
 
 ## How it works
 
@@ -42,7 +44,7 @@ flowchart LR
 - **Console** — SvelteKit, usable on phones: onboarding by app, defects, jobs and live logs, evidence review, analytics and per-repo settings. A job's Chat tab sends messages, images and links to the agent while it works, and an interactive job lets the agent ask questions.  
 - **Sign-in and tenancy** — Google sign-in, self-serve organizations, roles, per-project tokens and an audit log.  
 - **MCP server** — OAuth-secured, so a user's own agent (Claude Code, a cloud session or any MCP client) signs in as the user to list, claim and report defects, read the same brief a batch job gets, attach evidence and submit a branch. A claim belongs to the session that took it, and Defect Drainer verifies the submitted branch with its own checks and reviewer.  
-- **Worker (open source)** — runs on a host the user owns, enrols once with a one-time token, connects out only, and takes only the jobs its root-owned local policy allows. Each job runs the coding agent in an OS sandbox denied the host's credentials, with per-job resource limits, a syscall filter and short-lived per-job GitHub tokens, and reports cost per model.  
+- **Worker (open source, first release coming; release candidates on GitHub)** — runs on a host the user owns, enrols once with a one-time token, connects out only, and takes only the jobs its root-owned local policy allows. Each job runs the coding agent in an OS sandbox denied the host's credentials, with per-job resource limits, a syscall filter and short-lived per-job GitHub tokens, and reports cost per model.  
 - **Agents** — pluggable adapters for coding-agent CLIs: Claude Code on workers, and Claude Code or Grok on an operator's own machine.  
 
 ## My contribution

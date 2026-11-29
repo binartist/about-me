@@ -1,11 +1,13 @@
-# Deploybot — AI agents deploy and operate your own servers
+# Deploybot — Let AI run your servers, without the keys
 
 **Period:** January 2024–Present  
 **Ownership:** Founder-led · part of the Agentic SDLC Suite (ship) · open source (AGPL-3.0 server, Apache-2.0 agent)  
 **Role:** Founder / platform engineer  
-**Live:** [deploybot.dev](https://deploybot.dev) · **Source:** [github.com/more-than-code/deploybot](https://github.com/more-than-code/deploybot)  
+**Live:** [deploybot.dev](https://deploybot.dev) · **Source:** [bot-control-plane](https://github.com/more-than-code/bot-control-plane) (AGPL-3.0) · [bot-agent](https://github.com/more-than-code/bot-agent) (Apache-2.0)  
 
-Deploybot lets any AI agent that speaks MCP run your own servers, without handing it SSH keys or a cloud token. It can only deploy what your catalog allows, acts as the signed-in user, and every change waits for a confirm step. People use the same controls through a web console. It is a control plane for your own hosts (Raspberry Pis, mini PCs, VPSs, cloud VMs): a small agent on each host dials out, so hosts open no inbound ports. It runs as a hosted service or self-hosted, and was rewritten in October 2026 on Go and SvelteKit.
+Deploybot lets any AI agent that speaks MCP run your own servers, without handing it SSH keys or a cloud token. It can only deploy what your catalog allows, acts as the signed-in user, and every change shows a plan first and waits for a confirm step. A bad deploy rolls back on its own. People use the same controls through a web console. It is a control plane for your own hosts (Raspberry Pis, mini PCs, VPSs, cloud VMs): a small agent on each host dials out, so hosts open no inbound ports. It runs as a hosted service or self-hosted, and was rewritten in October 2026 on Go and SvelteKit.
+
+<figure class="product-loop"><img src="../icons/loop_deploybot.svg" width="400" height="400" alt="Deploybot loop: Ask (any MCP client), Plan (catalog only), Confirm (you say yes), Deploy (on your hosts), Check (health-gated). In the centre: acts as you, no keys for the AI; unhealthy, rolled back." style="display:block;width:100%;max-width:22rem;height:auto;margin:0 auto" /><figcaption style="text-align:center;font-size:.85em;color:#5b6270">A deploy from an AI agent goes round this loop (from deploybot.dev).</figcaption></figure>
 
 ## Platform
 

@@ -1,4 +1,4 @@
-# Skill Forge — Agent skills and instructions registry
+# Skill Forge — Bring your own skills: a registry for agent engineering
 
 **Period:** June 2026–Present  
 **Ownership:** Founder-led · part of the Agentic SDLC Suite (develop) · open source (MIT)  
@@ -7,7 +7,19 @@
 
 Skill Forge is an open-source Node.js CLI and registry for the artifacts that steer AI coding agents: skills, managed instructions, subagents and hooks. It distributes them to Claude Code, Codex, Copilot CLI and Grok as SHA-256 integrity-locked, versioned packages. Each repository declares the skills it needs in a profile, and `skf sync` vendors exact copies into it, or, in cloud agent sessions, installs them from a pinned registry commit so the repository commits only its manifest. The registry is the source of truth; tool runtime folders are install targets.
 
+Its public catalog at skillforgecloud.com lists 49 public skills, 99 tags, 4 subagent sets and 2 instruction variants (registry 1.4.0, 28 November 2026). Most skills began as workflows run on real projects and were revised as they met real work; the registry's git history shows each change.
+
 Alongside the distribution mechanism is the content: an engineering process, written as instructions and skills, that agents actually follow: risk tiers, explore → spec → implement, mandatory gate evidence, independent review lenses and git safety.
+
+## The forge loop
+
+<figure class="product-loop"><img src="../icons/loop_skill_forge.svg" width="400" height="400" alt="The forge loop: Bring (from your workflow), Use (pinned), Evaluate (measured, coming), Evolve (new versions), Share (PR or fork), around your workflow." style="display:block;width:100%;max-width:22rem;height:auto;margin:0 auto" /><figcaption style="text-align:center;font-size:.85em;color:#5b6270">The forge loop (from skillforgecloud.com). The dashed stage is not live yet.</figcaption></figure>
+
+- **Bring** — write the skills a team uses to review, test, ship and operate, as plain SKILL.md files in a git registry it owns.  
+- **Use** — pin them in each repository; `skf sync` vendors exact, hash-locked copies, and Claude cloud sessions install the same ones at start-up.  
+- **Evaluate (coming)** — Skill Forge Cloud will run each new version against no skill and against the previous version, and gather signals from real use.  
+- **Evolve** — ship a revision as a new version through a reviewed pull request; repositories on a version range pick it up on their next sync.  
+- **Share** — propose what works to the public registry by pull request; others install it as it is or fork it.  
 
 ## Platform
 
@@ -22,7 +34,7 @@ flowchart LR
 ```
 
 - **Registry** — every artifact tracked with a SHA-256 integrity lock, like a package-lock; a stale lock is a validation error.  
-- **Skills** — 42 installable skills, from coding discipline and security to frontend, testing, product parity and multi-session workflow roles. Activation is metadata-first, so a large library costs almost nothing until a skill is used.  
+- **Skills** — 49 public skills, from coding discipline and security to frontend, testing, product parity and multi-session workflow roles. Activation is metadata-first, so a large library costs almost nothing until a skill is used.  
 - **Subagents and instructions** — 16 managed subagent definitions across the four tools, and managed instructions composed from a shared core plus one overlay per tool.  
 - **Profiles and sync** — project and home profiles; `skf sync` vendors exact copies, and `sync --check` detects drift. A local overlay covers a single checkout such as a git worktree.  
 - **Cloud delivery** — `skf-cloud`, one dependency-free Node file that a cloud environment's setup script fetches at a pinned registry commit. It installs the rules, subagents and every skill each cloned repository's manifest names, and a read-only `doctor` checks the setup, the repositories and the Project instructions, saying who fixes each finding.  
@@ -33,7 +45,7 @@ flowchart LR
 
 - Registry and integrity-lock model, and the profile sync CLI.  
 - Multi-tool instruction composition, subagent and hook installs, and cloud delivery with its doctor.  
-- The shared engineering process and the 42-skill library, written and revised from real multi-session agent work.  
+- The shared engineering process and the 49-skill public library, written and revised from real multi-session agent work.  
 - An automated test suite of 265 tests.  
 
 **Key technologies:** Node.js, CLI, registry and lock JSON, skill frontmatter, OpenTelemetry, Prometheus, Grafana

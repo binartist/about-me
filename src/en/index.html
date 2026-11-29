@@ -160,6 +160,8 @@
     .links { margin: 0; font-size: .88rem; display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
     .links a { color: var(--link); font-weight: 600; text-decoration: none; }
     .links a:hover { text-decoration: underline; }
+    .card-loop { margin: .15rem auto .1rem; width: 100%; max-width: 15rem; }
+    .card-loop img { display: block; width: 100%; height: auto; }
     .loop-card {
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -252,9 +254,10 @@
                 <h3><a href="products/deploybot.html">Deploybot</a></h3>
               </div>
             </div>
-            <p class="headline">AI agents deploy and operate your own servers</p>
-            <p class="summary">Any AI agent that speaks MCP can deploy to your own hosts without SSH keys or a cloud token. It can only deploy what your catalog allows, acts as the signed-in user, and every change waits for a confirm step.</p>
-            <ul class="points"><li>About 50 MCP tools, a host-side allowlist, readiness checks, automatic rollback and host alerts</li><li>Hosts dial out and open no inbound ports; people, not AI, enter the secrets</li></ul>
+            <figure class="card-loop"><img src="icons/loop_deploybot.svg" width="400" height="400" alt="Deploybot loop: Ask, Plan, Confirm, Deploy, Check. Acts as you, no keys for the AI; an unhealthy deploy rolls back." loading="lazy" /></figure>
+            <p class="headline">Let AI run your servers, without the keys</p>
+            <p class="summary">Any AI agent that speaks MCP can run your own servers without SSH keys or a cloud token. It can only deploy what your catalog allows, acts as you, and every change shows a plan and waits for your yes.</p>
+            <ul class="points"><li>About 50 MCP tools, a host-side allowlist, readiness checks, automatic rollback and host alerts</li><li>Hosts dial out and open no inbound ports: a Raspberry Pi, a VPS or a cloud VM behind NAT; hosted or self-hosted</li></ul>
             <ul class="chips" aria-label="Platforms"><li class="chip">Web</li><li class="chip">Backend</li><li class="chip">Cloud</li><li class="chip">Data</li><li class="chip">AI</li></ul>
             <p class="meta">January 2024–present · Open source (AGPL-3.0 server, Apache-2.0 agent)</p>
             <p class="links"><a class="more" href="products/deploybot.html">Read the briefing<span aria-hidden="true"> →</span></a><a class="live" href="https://deploybot.dev">deploybot.dev</a></p>
@@ -267,9 +270,10 @@
                 <h3><a href="products/skill_forge.html">Skill Forge</a></h3>
               </div>
             </div>
-            <p class="headline">Agent skills and instructions registry</p>
-            <p class="summary">An open-source CLI and registry for what steers AI coding agents: skills, managed instructions, subagents and hooks, versioned and synced as exact copies into each repository.</p>
-            <ul class="points"><li>42 skills and 16 subagent definitions for Claude Code, Codex, Copilot CLI and Grok</li><li>SHA-256 integrity lock, drift checks, and pinned delivery to cloud agent sessions</li></ul>
+            <figure class="card-loop"><img src="icons/loop_skill_forge.svg" width="400" height="400" alt="The forge loop: Bring, Use, Evaluate (coming), Evolve, Share, around your workflow." loading="lazy" /></figure>
+            <p class="headline">Bring your own skills: a registry for agent engineering</p>
+            <p class="summary">An open-source registry and CLI for the skills, instructions and subagents that shape how coding agents review, test and ship. Bring the ones you rely on, pin them in every repository, and evolve them version by version.</p>
+            <ul class="points"><li>49 public skills, 4 subagent sets and 2 instruction variants for Claude Code, Codex, Copilot CLI and Grok</li><li>A SHA-256 lockfile in every repository, <code>skf sync --check</code> in CI, and the same skills in Claude cloud sessions; evaluation of each version is coming</li></ul>
             <ul class="chips" aria-label="Platforms"><li class="chip">Web</li><li class="chip chip-planned" title="Planned: SFK Cloud">Backend <span>planned</span></li><li class="chip chip-planned" title="Planned: SFK Cloud">Cloud <span>planned</span></li><li class="chip">Data</li><li class="chip">AI</li></ul>
             <p class="meta">June 2026–present · Open source (MIT)</p>
             <p class="links"><a class="more" href="products/skill_forge.html">Read the briefing<span aria-hidden="true"> →</span></a><a class="live" href="https://skillforgecloud.com">skillforgecloud.com</a></p>
@@ -282,9 +286,10 @@
                 <h3><a href="products/defect_drainer.html">Defect Drainer</a></h3>
               </div>
             </div>
-            <p class="headline">Agent harness for fixing defects</p>
-            <p class="summary">Reported defects become proven fixes. A coding agent works in isolated git worktrees, and a defect does not close until evidence, verification and an independent review all pass.</p>
-            <ul class="points"><li>Report, inventory, batch fix, verify, review, pull request</li><li>Bring your own agent over MCP, or run jobs on your own open-source worker</li></ul>
+            <figure class="card-loop"><img src="icons/loop_defect_drainer.svg" width="400" height="400" alt="Defect Drainer loop: Report, Start, Fix, Prove, Ship, Learn. A fix that is not proven is held, with the reason." loading="lazy" /></figure>
+            <p class="headline">Your bug backlog, fixed by agents and proven before you review</p>
+            <p class="summary">Anyone can report a bug, in plain words with screenshots. A coding agent fixes it in its own branch, and Defect Drainer proves the fix itself, so the team only reviews fixes that already pass.</p>
+            <ul class="points"><li>Your checks re-run, an independent reviewer and after-fix evidence; a fix that fails is held, with the reason</li><li>Bring Claude Code or any MCP agent, or run fixes on your own machine with the open-source worker (first release coming)</li></ul>
             <ul class="chips" aria-label="Platforms"><li class="chip">Web</li><li class="chip">Backend</li><li class="chip">Cloud</li><li class="chip">Data</li><li class="chip">AI</li></ul>
             <p class="meta">August 2026–present · Closed-source control plane, open-source worker (Apache-2.0)</p>
             <p class="links"><a class="more" href="products/defect_drainer.html">Read the briefing<span aria-hidden="true"> →</span></a><a class="live" href="https://defectdrainer.com">defectdrainer.com</a></p>
