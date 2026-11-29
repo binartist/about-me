@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="t d">
+<title id="t">How Defect Drainer works</title>
+<desc id="d">Anyone reports a bug in plain words; it is assigned to an AI agent; the agent fixes it; Defect Drainer proves the fix with tests and an independent review; the fix is handed over ready to approve; and gaps found are recorded. In the centre: bugs fixed by AI, proven before anyone reviews them.</desc>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-anchor:middle}
+.seg{fill:#dcefe8;stroke:#0f6e56;stroke-width:1.5}
+.soon{fill:#fbfbfd;stroke:#8a8f99;stroke-dasharray:5 4}
+.num{font-size:10px;font-weight:600;letter-spacing:.04em;fill:#0b5a46}
+.name{font-size:16px;font-weight:600;fill:#1b1f27}
+.sub{font-size:10px;fill:#4f5866}
+.hub{fill:#fbfbfd;stroke:#dfe3ea;stroke-width:1}
+.big{font-size:14px;font-weight:600;fill:#1b1f27}
+</style>
+<circle cx="200" cy="200" r="195" fill="none" stroke="#0f6e56" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path class="seg" d="M 112.68 35.77 A 186 186 0 0 1 287.32 35.77 L 248.83 108.17 A 104 104 0 0 0 151.17 108.17 Z"/>
+<text class="num" x="200.0" y="38.0">01</text><text class="name" x="200.0" y="57.0">Report</text><text class="sub" x="200.0" y="72.0">anyone, plain words</text>
+<path class="seg" d="M 298.56 42.26 A 186 186 0 0 1 385.89 193.51 L 303.94 196.37 A 104 104 0 0 0 255.11 111.80 Z"/>
+<text class="num" x="325.6" y="110.5">02</text><text class="name" x="325.6" y="129.5">Assign</text><text class="sub" x="325.6" y="144.5">to AI</text>
+<path class="seg" d="M 385.89 206.49 A 186 186 0 0 1 298.56 357.74 L 255.11 288.20 A 104 104 0 0 0 303.94 203.63 Z"/>
+<text class="num" x="325.6" y="255.5">03</text><text class="name" x="325.6" y="274.5">Fix</text><text class="sub" x="325.6" y="289.5">safely</text>
+<path class="seg" d="M 287.32 364.23 A 186 186 0 0 1 112.68 364.23 L 151.17 291.83 A 104 104 0 0 0 248.83 291.83 Z"/>
+<text class="num" x="200.0" y="328.0">04</text><text class="name" x="200.0" y="347.0">Prove</text><text class="sub" x="200.0" y="362.0">tested, reviewed</text>
+<path class="seg" d="M 101.44 357.74 A 186 186 0 0 1 14.11 206.49 L 96.06 203.63 A 104 104 0 0 0 144.89 288.20 Z"/>
+<text class="num" x="74.4" y="255.5">05</text><text class="name" x="74.4" y="274.5">Deliver</text><text class="sub" x="74.4" y="289.5">to approve</text>
+<path class="seg" d="M 14.11 193.51 A 186 186 0 0 1 101.44 42.26 L 144.89 111.80 A 104 104 0 0 0 96.06 196.37 Z"/>
+<text class="num" x="74.4" y="110.5">06</text><text class="name" x="74.4" y="129.5">Learn</text><text class="sub" x="74.4" y="144.5">fewer repeats</text>
+<circle class="hub" cx="200" cy="200" r="96"/>
+<g transform="translate(185 136) scale(1.25)"><rect width="24" height="24" rx="5" fill="#0F6E56"/><path d="M12 4C12 4 6.4 10.4 6.4 14.4a5.6 5.6 0 0 0 11.2 0C17.6 10.4 12 4 12 4Z" fill="#fff"/><path d="M9.2 14.6l2 2 3.8-4.1" fill="none" stroke="#0F6E56" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text class="big" x="200" y="190">Bugs fixed by AI.</text>
+<text class="big" x="200" y="210">Proven before review.</text>
+<text class="sub" x="200" y="234">Your team only sees</text>
+<text class="sub" x="200" y="249">fixes that already work.</text>
+</svg>
