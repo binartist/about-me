@@ -9,6 +9,9 @@ Your tech job search, briefed. Briefed is an AI assistant for tech job seekers: 
 
 Interview briefings from real applicants: coming soon
 
+
+<figure><img src="../icons/card_briefed.webp" alt="" style="display:block;width:100%;max-width:100%;height:auto;margin:0 auto;border:1px solid #e3e6ec;border-radius:8px" /><figcaption style="text-align:center;font-size:.85em;color:#5b6270">Tailoring a CV in chat, with the draft beside it (from briefed.cv; demo data).</figcaption></figure>
+
 ## Platform
 
 ```mermaid
