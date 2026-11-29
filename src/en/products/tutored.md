@@ -1,11 +1,18 @@
-# Tutored — AI language coach
+# Tutored — Bring your own material. Speak your language. Learn your way.
 
 **Period:** July 2026–Present  
 **Ownership:** Founder-led  
 **Role:** Founder / platform owner  
 **Live:** [tutored.app](https://tutored.app)  
 
-Tutored is a language coach that explains in the language you already know. Learners chat with Pip, a kiwi coach, about a word, sentence or grammar point, or send a photo of their own word list or textbook page and turn it into a drill. They practise by saying it aloud, writing it down or translating, and every word they learn is kept in their own dictionary with meanings in their language.
+A language coach, not just a chatbot. Learners snap a textbook page, save a clip they like, or ask about a word they just heard. Pip, a kiwi coach, explains it in the language they know best, turns it into practice that suits them, and keeps every word they learn.
+
+- **Bring your own material** — photograph a word list or textbook page and Pip turns it into a drill; keep photos, PDFs, audio clips and videos in a Library, with transcripts for audio and video.  
+- **Speak your language** — ask in the language you know best; dictionary meanings and example translations follow your app language. The app runs in English, Simplified and Traditional Chinese, Japanese and French, and you can practise 20+ languages.  
+- **Play to your strengths** — Read Aloud, Dictation (typed, or on paper with one photo) and Translation; each session leaves a record of what went well and what to work on, and mistakes come back for review.  
+- **Why not just ask a chatbot?** A general AI chat gives a quick answer; Tutored keeps every word in a dictionary, brings saved words and mistakes back, scores every item, and keeps meanings in the language you chose.  
+
+Accounts are for ages 16 and up; parents can set one up for their child.
 
 
 <figure class="product-loop"><img src="../icons/loop_tutored.svg" width="400" height="400" alt="" style="display:block;width:100%;max-width:22rem;height:auto;margin:0 auto" /><figcaption style="text-align:center;font-size:.85em;color:#5b6270">How Tutored works, around the language you already know.</figcaption></figure>
@@ -38,10 +45,10 @@ flowchart LR
 - **Photo to practice** — a photographed page or word list becomes practice items.  
 - **Practice modes** — Read Aloud (answer by voice, graded against the written term), Dictation (typed, or a photo of handwriting) and Translation (typed or voice).  
 - **Study log and strategies** — every session records outcomes and weaknesses, feeding mistake re-tests, spaced-repetition review and extended exercises on the same theme.  
-- **Dictionary and library** — a personal dictionary with meanings in your language and a private library of documents, images and videos.  
+- **Dictionary and library** — a personal dictionary with meanings, forms and examples in your language, and a private library of photos, PDFs, audio and video with transcripts.  
 - **Accounts and credits** — email or Google sign-in, account security pages, a free plan with a credit allowance and usage meter, and a small daily allowance for guests before they sign up.  
 - **Connected AI assistants** — an MCP server with OAuth 2.1 lets a learner connect an AI assistant to their own dictionary and practice records, managed under Settings → Connected apps.  
-- **Languages** — interface in English, Japanese, French and Chinese (Simplified and Traditional), with light, dark and system themes.  
+- **Languages** — interface in English, Japanese, French and Chinese (Simplified and Traditional), practice in 20+ languages, with light, dark and system themes.  
 
 ## Content ops (internal)
 

@@ -1,4 +1,4 @@
-# Briefed — AI assistant for tech job seekers
+# Briefed — Your tech job search, briefed
 
 **Period:** August 2026–Present  
 **Ownership:** Founder-led  
@@ -7,7 +7,11 @@
 
 Your tech job search, briefed. Briefed is an AI assistant for tech job seekers: briefings from real applicants on the tech job ads you face, and CVs and cover letters built only from your own record. You chat with it to read a job ad, check it before applying, track the application and write a tailored CV, and every record it offers waits for your confirmation.
 
-Interview briefings from real applicants: coming soon
+What the landing page at briefed.cv promises:
+
+- **Sound familiar?** Ghost ads that keep coming back with no reply, applications you lose track of, and interviews you walk into blind.  
+- **What Briefed offers** — job ads shared and marked by real applicants (reposts and warning signs); an assistant that does the legwork (saves ads, tailors CVs, tracks every application); and interview briefings from real applicants, coming soon.  
+- **What Briefed guards** — your truth (CVs built only from your own record), your identity (contact details reach the AI only as placeholders) and your say (nothing added to your record or shared without your yes).  
 
 
 <figure class="product-loop"><img src="../icons/loop_briefed.svg" width="400" height="400" alt="" style="display:block;width:100%;max-width:22rem;height:auto;margin:0 auto" /><figcaption style="text-align:center;font-size:.85em;color:#5b6270">How Briefed works, around your own record.</figcaption></figure>
@@ -35,7 +39,7 @@ flowchart LR
 - **CVs and cover letters** — tailored per posting as reviewable drafts that follow your own CV templates, editable by hand, with a draft panel beside the chat.  
 - **Chat agent** — reads every card it put on screen, lets you correct a proposal before saving it, adapts its reasoning effort per turn with a "Think harder" rerun, and loads built-in skills.  
 - **Grounding checks** — titles, years and the key technologies line are checked against your own record, so the agent cannot invent experience.  
-- **Connected AI apps** — an MCP server with OAuth lets your own AI apps read your job postings, career profile and Library and write Library notes, revocable under Settings.  
+- **Connected AI apps** — an MCP server with OAuth lets your own AI apps read your job postings, applications, career profile, CVs and Library, and, with your permission, save job postings, record applications and their status, save tailored CVs and cover letters, and write Library notes; each app is revocable under Settings.  
 - **Surveys** — branching questions, public answer pages that need no account, and results shared with respondents.  
 - **Security** — multi-account isolation, Better Auth sign-in with email or Google, and an SSRF-guarded link fetcher.  
 
