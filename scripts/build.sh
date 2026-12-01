@@ -147,6 +147,10 @@ echo "css version: $CSS_VER"
 # English product catalog (static) + avatar
 if [ -f src/en/index.html ]; then
     cp src/en/index.html dist/en/index.html
+    # Footer date: last commit touching the English site (home or product pages).
+    home_ts=$(git log -1 --format="%aI" -- src/en includes 2>/dev/null || true)
+    home_ts=${home_ts:-$(date -u "+%Y-%m-%dT%H:%M:%SZ")}
+    perl -i -pe "s/\{\{ISO_TIMESTAMP\}\}/$home_ts/g; s/\{\{UPDATED_AT\}\}/${home_ts%%T*}/g" dist/en/index.html
     echo "wrote dist/en/index.html (catalog)"
 elif [ -f src/en/index.md ]; then
     pandoc src/en/index.md -f gfm -t html -s --include-after-body=includes/common-scripts.html -o dist/en/index.html
