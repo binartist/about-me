@@ -162,40 +162,6 @@
     .links a:hover { text-decoration: underline; }
     .card-loop { margin: .15rem auto .1rem; width: 100%; max-width: 15rem; }
     .card-loop img { display: block; width: 100%; height: auto; }
-    .loop-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-      padding: .5rem .75rem;
-      margin: 0 0 .9rem;
-    }
-    .loop-svg { display: block; width: 100%; height: auto; max-width: 760px; margin: 0 auto; }
-    .loop-track { fill: none; stroke: #e6e9f0; stroke-width: 10; }
-    .loop-flow {
-      fill: none;
-      stroke: #173a67;
-      stroke-width: 2.5;
-      stroke-linecap: round;
-      stroke-dasharray: 7 7;
-      animation: loop-dash 1.2s linear infinite;
-    }
-    @keyframes loop-dash { to { stroke-dashoffset: -14; } }
-    .loop-dot {
-      fill: #f97316;
-      offset-path: path("M 380 65 A 230 100 0 0 1 380 265 A 230 100 0 0 1 380 65");
-      offset-rotate: 0deg;
-      animation: loop-travel 9s linear infinite;
-    }
-    @keyframes loop-travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-    .loop-node circle { fill: #fff; stroke: var(--border); stroke-width: 1.5; }
-    .loop-node:hover circle, .loop-node:focus-visible circle { stroke: var(--link); stroke-width: 2.5; }
-    .loop-name { font-size: 17px; font-weight: 700; fill: var(--text); }
-    .loop-stage { font-size: 14px; fill: var(--muted); }
-    .loop-label { font-size: 14.5px; font-style: italic; fill: #173a67; }
-    @media (prefers-reduced-motion: reduce) {
-      .loop-flow { animation: none; }
-      .loop-dot { display: none; }
-    }
     footer {
       margin-top: 1.25rem;
       font-size: .9rem;
@@ -228,23 +194,6 @@
         <h2 id="g-founder">Founder-led</h2>
         <p class="group-note">Products I design, build and run, all in active development.</p>
         <h3 class="sub" id="sdlc">The Agentic SDLC Suite: develop, prove, ship</h3>
-        <div class="loop-card">
-          <svg class="loop-svg" viewBox="0 0 760 330" role="img" aria-labelledby="loop-title loop-desc">
-            <title id="loop-title">The Agentic SDLC Suite</title><desc id="loop-desc">Skill Forge develops changes, Defect Drainer proves fixes and opens pull requests, Deploybot deploys and operates them, and production feedback shapes the next change.</desc>
-            <defs><marker id="loop-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#173a67"/></marker></defs>
-            <path class="loop-track" d="M 380 65 A 230 100 0 0 1 380 265 A 230 100 0 0 1 380 65"/>
-            <path class="loop-flow" d="M 473.5 73.6 A 230 100 0 0 1 608.7 175.5" marker-end="url(#loop-arrow)"/>
-            <text class="loop-label" x="593.2" y="86.0" text-anchor="start"><tspan x="593.2" dy="0">agent-written</tspan><tspan x="593.2" dy="15">changes</tspan></text>
-            <path class="loop-flow" d="M 515.2 245.9 A 230 100 0 0 1 244.8 245.9" marker-end="url(#loop-arrow)"/>
-            <text class="loop-label" x="380.0" y="289.0" text-anchor="middle"><tspan x="380.0" dy="0">proven fixes as pull requests</tspan></text>
-            <path class="loop-flow" d="M 151.3 175.5 A 230 100 0 0 1 286.5 73.6" marker-end="url(#loop-arrow)"/>
-            <text class="loop-label" x="166.8" y="86.0" text-anchor="end"><tspan x="166.8" dy="0">production feedback</tspan><tspan x="166.8" dy="15">shapes the next change</tspan></text>
-            <circle class="loop-dot" r="5"/>
-            <a href="products/skill_forge.html" class="loop-node"><circle cx="380.0" cy="65.0" r="30"/><image href="icons/skill_forge.svg?v=2" x="362.0" y="47.0" width="36" height="36"/><text class="loop-name" x="380.0" y="113.0" text-anchor="middle">Skill Forge</text><text class="loop-stage" x="380.0" y="129.0" text-anchor="middle">Develop</text></a>
-            <a href="products/defect_drainer.html" class="loop-node"><circle cx="579.2" cy="215.0" r="30"/><image href="icons/defect_drainer.svg?v=2" x="561.2" y="197.0" width="36" height="36"/><text class="loop-name" x="579.2" y="263.0" text-anchor="middle">Defect Drainer</text><text class="loop-stage" x="579.2" y="279.0" text-anchor="middle">Test and fix</text></a>
-            <a href="products/deploybot.html" class="loop-node"><circle cx="180.8" cy="215.0" r="30"/><image href="icons/deploybot.svg?v=2" x="162.8" y="197.0" width="36" height="36"/><text class="loop-name" x="180.8" y="263.0" text-anchor="middle">Deploybot</text><text class="loop-stage" x="180.8" y="279.0" text-anchor="middle">Deploy and operate</text></a>
-            </svg>
-        </div>
         <div class="cards">
           <article class="card">
             <div class="card-head">
