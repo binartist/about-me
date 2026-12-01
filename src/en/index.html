@@ -167,7 +167,7 @@
       font-size: .9rem;
     }
     footer a { color: var(--link); font-weight: 600; }
-    footer .updated { display: block; margin-top: .35rem; color: var(--muted); font-size: .8rem; }
+    .updated { margin: .35rem 0 0; color: var(--muted); font-size: .8rem; }
     .intro a:hover, footer a:hover { text-decoration: underline; }
     @media (min-width: 1100px) { .wrap { max-width: 1200px; } }
     @media (max-width: 760px) {
@@ -186,6 +186,7 @@
           <h1>Joe Zhou</h1>
           <p class="intro">Full-stack AI engineer with 15+ years of experience, based in Auckland, New Zealand.</p>
           <p class="intro">IBM from January 2015 to October 2026. <a href="https://www.linkedin.com/in/joezhou2026">Joe Zhou on LinkedIn</a>.</p>
+          <p class="updated">Last updated <time datetime="{{ISO_TIMESTAMP}}">{{UPDATED_AT}}</time></p>
         </div>
       </div>
     </header>
@@ -419,7 +420,6 @@
 
     <footer>
       <a href="products/index.html">All product pages</a>
-      <span class="updated">Last updated <time datetime="{{ISO_TIMESTAMP}}">{{UPDATED_AT}}</time></span>
     </footer>
   </div>
 <script data-goatcounter="https://binartist.goatcounter.com/count"
