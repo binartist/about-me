@@ -162,6 +162,38 @@
     .links a:hover { text-decoration: underline; }
     .card-loop { margin: .15rem auto .1rem; width: 100%; max-width: 15rem; }
     .card-loop img { display: block; width: 100%; height: auto; }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .45rem;
+      margin: .2rem 0 .1rem;
+      padding: 0;
+      list-style: none;
+    }
+    .tile {
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+      padding: .65rem .7rem .7rem;
+      border-radius: 8px;
+      background: var(--tile-bg);
+      font-size: .82rem;
+      line-height: 1.35;
+      color: #2d2d33;
+    }
+    .tile strong { display: block; margin-bottom: .1rem; font-size: .86rem; color: var(--text); }
+    .tile-icon {
+      width: 30px;
+      height: 30px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 7px;
+      background: var(--tile-icon-bg);
+      color: var(--tile-icon-fg);
+    }
+    .tile-icon svg { width: 17px; height: 17px; }
+    .card-grid-briefed { --tile-bg: #eef3f8; --tile-icon-bg: #1a3c5e; --tile-icon-fg: #fff; }
+    .card-grid-tutored { --tile-bg: #f8f1ec; --tile-icon-bg: #1a1410; --tile-icon-fg: #f4efe6; }
     footer {
       margin-top: 1.25rem;
       font-size: .9rem;
@@ -256,10 +288,9 @@
                 <h3><a href="products/briefed.html">Briefed</a></h3>
               </div>
             </div>
-            <figure class="card-loop"><img src="icons/loop_briefed.svg" width="400" height="400" alt="How Briefed works: Share a job ad, Brief, Check, Tailor, Track, around your own record; nothing is saved until you confirm." loading="lazy" /></figure>
             <p class="headline">Your tech job search, briefed</p>
             <p class="summary">Briefings from real applicants on the tech job ads you face, and CVs built only from your own record. Interview briefings are coming soon.</p>
-            <ul class="points"><li>Job ads shared and marked by real applicants: reposts and warning signs</li><li>An assistant that does the legwork: saves ads, tailors CVs and tracks every application, with nothing saved or shared without your yes</li></ul>
+            <ul class="card-grid card-grid-briefed" aria-label="What you get"><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><span class="tile-text"><strong>Shared job ads</strong>Marked by real applicants: reposts and warning signs</span></li><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg></span><span class="tile-text"><strong>Check before applying</strong>Spots requirements that could rule you out</span></li><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="tile-text"><strong>Tailored CVs</strong>Built only from your own record</span></li><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="tile-text"><strong>Every application tracked</strong>Nothing saved or shared without your yes</span></li></ul>
             <ul class="chips" aria-label="Platforms"><li class="chip">Web</li><li class="chip">Backend</li><li class="chip">Cloud</li><li class="chip">Data</li><li class="chip">AI</li></ul>
             <p class="meta">August 2026–present</p>
             <p class="links"><a class="more" href="products/briefed.html">Read the briefing<span aria-hidden="true"> →</span></a><a class="live" href="https://briefed.cv">briefed.cv</a></p>
@@ -272,10 +303,9 @@
                 <h3><a href="products/tutored.html">Tutored</a></h3>
               </div>
             </div>
-            <figure class="card-loop"><img src="icons/loop_tutored.svg" width="400" height="400" alt="How Tutored works: Bring, Explain, Practise, Review, Keep, around the language you already know." loading="lazy" /></figure>
             <p class="headline">Bring your own material. Speak your language. Learn your way.</p>
             <p class="summary">Snap a textbook page, save a clip you like, or ask about a word you just heard. Pip, a kiwi coach, explains it in the language you know best, turns it into practice that suits you, and keeps every word you learn.</p>
-            <ul class="points"><li>A language coach, not just a chatbot: speaking, listening and translation practice, with review at the right time</li><li>Available in five languages, and works with your other AI assistants</li></ul>
+            <ul class="card-grid card-grid-tutored" aria-label="What you get"><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span class="tile-text"><strong>A coach in your language</strong>Pip explains in the language you know best</span></li><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="tile-text"><strong>Practise your way</strong>Read Aloud, Dictation and Translation</span></li><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></span><span class="tile-text"><strong>Review on time</strong>Saved words and mistakes come back</span></li><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span><span class="tile-text"><strong>Five app languages</strong>Practise 20+, with your own AI assistants</span></li></ul>
             <ul class="chips" aria-label="Platforms"><li class="chip chip-planned" title="Mobile app in internal testing">Mobile <span>planned</span></li><li class="chip">Web</li><li class="chip">Backend</li><li class="chip">Cloud</li><li class="chip">Data</li><li class="chip">AI</li></ul>
             <p class="meta">July 2026–present</p>
             <p class="links"><a class="more" href="products/tutored.html">Read the briefing<span aria-hidden="true"> →</span></a><a class="live" href="https://tutored.app">tutored.app</a></p>
