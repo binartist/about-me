@@ -1,5 +1,3 @@
-<!-- - 🔗 [LinkedIn](https://www.linkedin.com/in/joezhou2026)  -->
-
 _Last updated: <span class="local-time" data-iso="{{ISO_TIMESTAMP}}">{{UPDATED_AT}}</span>_
 
 _CV on GitHub: https://binartist.github.io/about-me/index.html_

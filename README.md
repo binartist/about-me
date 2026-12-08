@@ -44,7 +44,7 @@ Rules when editing:
 
 ## Homepage
 
-**Narrative profile:** `src/en/index.html` — header (Joe Zhou, LinkedIn) plus a few short paragraphs on who Joe is and what he does, linking selected product pages inline. It no longer lists every project as a card.
+**Narrative profile:** `src/en/index.html` — header (Joe Zhou) plus a few short paragraphs on who Joe is and what he does, linking selected product pages inline. It no longer lists every project as a card.
 
 ## Build (product detail pages)
 
