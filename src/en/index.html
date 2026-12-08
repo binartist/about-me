@@ -75,6 +75,29 @@
       font-size: 1.02rem;
       line-height: 1.45;
     }
+    .role {
+      margin: .2rem 0 0;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+      margin: .6rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .skills li {
+      padding: .2rem .6rem;
+      border: 1px solid #c9d3e2;
+      border-radius: 999px;
+      background: #eef1f6;
+      color: #173a67;
+      font-size: .82rem;
+      font-weight: 600;
+    }
     .intro a {
       color: var(--link);
       font-weight: 600;
@@ -205,6 +228,8 @@
     @media (max-width: 760px) {
       .wrap { padding: 1.25rem .75rem 2.5rem; }
       h1 { font-size: 1.4rem; }
+      header .identity { flex-direction: column; gap: .6rem; }
+      .skills li { font-size: .78rem; padding: .18rem .55rem; }
     }
   </style>
 </head>
@@ -216,7 +241,16 @@
         <img class="avatar" src="avatar.jpg" width="64" height="64" alt="Joe Zhou" />
         <div>
           <h1>Joe Zhou</h1>
-          <p class="intro">Full-stack AI engineer with 15+ years of experience, based in Auckland, New Zealand.</p>
+          <p class="role">Full-stack AI engineer · Auckland, New Zealand</p>
+          <p class="intro">15+ years building software end to end, from mobile apps to cloud platforms. I delivered AI, IoT and e-commerce systems for IBM clients such as Maersk, KONE and Oriflame, and now design, build and run my own AI products: Briefed, Tutored and the Agentic SDLC Suite.</p>
+          <ul class="skills" aria-label="Key skills">
+            <li>AI products and agents</li>
+            <li>AI-assisted software delivery</li>
+            <li>Full-stack web and backend</li>
+            <li>Mobile apps</li>
+            <li>Cloud platforms and migration</li>
+            <li>Solution architecture</li>
+          </ul>
           <p class="updated">Last updated <time datetime="{{ISO_TIMESTAMP}}">{{UPDATED_AT}}</time></p>
         </div>
       </div>
