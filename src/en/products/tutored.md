@@ -19,24 +19,26 @@ Accounts are for ages 16 and up; parents can set one up for their child.
 
 ## Platform
 
-SvelteKit is a same-origin BFF for the **web** (httpOnly cookies, streamed LLM). Fastify is the system of record: auth, plans and credits, speech, and data. **Mobile clients talk to Fastify directly** with bearer tokens, not through the BFF; the mobile app is in internal testing. Hashed web assets sit on a CDN.
+SvelteKit is a thin same-origin BFF for the **web** (httpOnly cookies, streamed LLM). A **Go** API server is the system of record: sign-in, plans and credits, the chat agent, speech, media and data. It replaced the original Fastify server in December 2026, checked route by route against a contract suite that recorded the old server's answers. **Mobile clients talk to the API directly** with bearer tokens, not through the BFF; the mobile app is in internal testing. Hashed web assets sit on a CDN.
 
 ```mermaid
 flowchart LR
   Browser -->|cookie / same origin| BFF[SvelteKit BFF]
   CDN[CDN static] --> Browser
-  Mobile[Mobile, internal testing] -->|bearer| API[Fastify]
+  Mobile[Mobile, internal testing] -->|bearer| API[Go API]
   Assistants[AI assistants] -->|MCP, OAuth 2.1| API
   BFF --> API
   API --> PG[(PostgreSQL)]
-  API --> Auth[Better Auth]
   API --> Credits[Plans and credits]
   API -->|LLM STT TTS| AI[AI providers]
+  API -->|learner reports| DD[Defect Drainer]
+  Ops[Tutored Ops] -->|course packs| API
 ```
 
-- **Identity:** Better Auth — email sign-up, verification and reset, and Google sign-in; one model for web cookies and mobile bearer tokens.  
-- **Plans and credits:** Fastify meters AI use per user against a 30-day credit allowance, enforced as middleware.  
-- **Data:** PostgreSQL (Drizzle) for multi-tenant accounts, usage, and learning records.  
+- **Identity:** email sign-up, verification and reset, and Google sign-in, on the sessions of a product kit shared with my other products; one model for web cookies and mobile bearer tokens.  
+- **Plans and credits:** the API meters AI use per user against a 30-day credit allowance, enforced as middleware.  
+- **Data:** PostgreSQL for multi-tenant accounts, usage, and learning records.  
+- **Feedback:** Pip can draft a problem report with the learner, who sends it; it lands in Defect Drainer.  
 - **Ops:** request-correlated logs, product events, metrics; automated backup and restore; CI/CD to Vercel, with data on Supabase.
 
 ## Features
@@ -44,25 +46,29 @@ flowchart LR
 - **Coach chat** — chat with Pip in your own language; save a word from a reply to your dictionary with one tap; chats stay in step across devices.  
 - **Photo to practice** — a photographed page or word list becomes practice items.  
 - **Practice modes** — Read Aloud (answer by voice, graded against the written term), Dictation (typed, or a photo of handwriting) and Translation (typed or voice).  
-- **Study log and strategies** — every session records outcomes and weaknesses, feeding mistake re-tests, spaced-repetition review and extended exercises on the same theme.  
+- **Study log and strategies** — every session records outcomes and weaknesses, feeding mistake re-tests, spaced-repetition review and extended exercises on the same theme. Trouble spots gathers recurring mistakes, Saved messages keeps chat replies worth coming back to, and a correction drill practises them.  
 - **Dictionary and library** — a personal dictionary with meanings, forms and examples in your language, and a private library of photos, PDFs, audio and video with transcripts.  
 - **Accounts and credits** — email or Google sign-in, account security pages, a free plan with a credit allowance and usage meter, and a small daily allowance for guests before they sign up.  
 - **Connected AI assistants** — an MCP server with OAuth 2.1 lets a learner connect an AI assistant to their own dictionary and practice records, managed under Settings → Connected apps.  
 - **Languages** — interface in English, Japanese, French and Chinese (Simplified and Traditional), practice in 20+ languages, with light, dark and system themes.  
 
-## Content ops (internal)
+## Tutored Ops (internal)
 
-For internal use for now. Curriculum is a publish pipeline, not an in-app CMS.
+Tutored Ops is the operations side of Tutored, for tutors, content creators and administrators. It is for internal use for now: curriculum is a publish pipeline, not an in-app CMS.
 
 ```text
-author packs  →  validate  →  publish  →  catalog / enroll / study
+scan  →  pack  →  illustrate  →  publish  →  study
 ```
 
-A pack is one enrollable SKU (`pack.json` + assets). Studio: React console, Fastify authoring API, Zod schema and CLI.
+- **Course packs** — a pack is one enrollable course (vocabulary or a full textbook course) with its lessons, terms and media, checked against a shared pack schema before it is published.  
+- **Textbook intake** — a scanned textbook is read page by page and grouped by lesson, with its pages, audio and artwork side by side.  
+- **Illustrations** — every course picture is drawn to a written spec from shared image templates and looks. AI inspection scores each image against its spec, a redraw makes a new revision, and a person makes one current; a job queue shows each run's status, model, tokens and cost.  
+- **Analytics** — the image backlog, open issues, inspection history and what was accepted each day.  
+- **Ops console** — React and MUI, with a search palette (⌘K) across the catalog, over a TypeScript authoring API on PostgreSQL.  
 
-## Sticker studio (internal)
+### Sticker studio
 
-For internal use for now. Sketch Forge is the creator tool behind Tutored's stickers: an iPad-first native iOS app (Swift, SwiftUI) for sticker QA and publish. Stickers are imported, reviewed, edited additively, approved, then shipped as a WebP pack that the web and mobile clients consume. The UI is Apple-native, not a web view, and it talks to a registry API over REST.
+Sketch Forge is the creator tool behind Tutored's stickers: an iPad-first native iOS app (Swift, SwiftUI) for sticker QA and publish. Stickers are imported, reviewed, edited additively, approved, then shipped as a WebP pack that the web and mobile clients consume. The UI is Apple-native, not a web view, and it talks to a registry API over REST.
 
 - **Library** — grid, status and tag filters, search, multi-select approve or flag
 - **Review** — master vs checker / light / dark plates, defect tags, comments
@@ -86,11 +92,11 @@ flowchart LR
 
 ## My contribution
 
-- SaaS topology: Fastify API, thin SvelteKit BFF for web, mobile on the same API (not via BFF).  
+- SaaS topology: Go API, thin SvelteKit BFF for web, mobile on the same API (not via BFF), and the Fastify-to-Go rewrite.  
 - Auth, plans and credit metering as middleware — not per-handler special cases.  
 - MCP server with OAuth 2.1 so learners can connect their own AI assistants to their data.  
-- Content factory: pack model, validate/publish, catalog sync.  
+- Tutored Ops: pack model, textbook intake, the AI illustration and inspection pipeline, validate/publish and catalog sync.  
 - Speech and agent path designed so cost and data scope stay bounded.  
 - Sketch Forge: the Swift / SwiftUI iPad client for sticker library, review, compare and publish, with explicit candidate and approved pointers so review never invents a revision.  
 
-**Key technologies:** TypeScript, Fastify, SvelteKit, Swift, SwiftUI, PostgreSQL, Better Auth, MCP, OAuth 2.1, Vercel, Supabase
+**Key technologies:** Go, TypeScript, SvelteKit, React, MUI, Swift, SwiftUI, PostgreSQL, MCP, OAuth 2.1, Vercel, Supabase

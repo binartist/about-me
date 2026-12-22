@@ -18,11 +18,11 @@ Report → Inventory → Batch fix → Verify → Review → Pull request → Cl
 ```
 
 - **Report** — console, HTTP API, MCP, or automated detectors push structured defects with evidence. Per-project tokens and idempotent pushes keep intake safe to repeat.  
-- **Inventory** — triage by app, severity, area, and reporter. A defect that needs a product decision is marked as needing direction, and Won't fix closes one with a reason.  
+- **Inventory** — triage by app, severity, area, and reporter, and assign a defect to one person on the project. A defect that needs a product decision is marked as needing direction, and Won't fix closes one with a reason. Test plans can be run by an agent, and a failed step is filed as a defect.  
 - **Batch fix** — isolated worktrees per repo; the live checkout is not edited. The agent starts from a written brief: the defects, their acceptance checklist, the repo's contract files and what was already failing.  
 - **Verify** — operator-authored commands run twice, in a sandbox (baseline, then after the agent). Resolve is blocked on regression or a command that cannot run. Pre-existing failures do not block. A job can boot a throwaway stack to test against and take after-fix screenshots in a worker browser.  
 - **Review** — a separate read-only reviewer must pass before a defect resolves; any critical or high finding blocks the fix.  
-- **Ship** — create and refresh PRs; resolve only with fix evidence and a passing verdict.  
+- **Ship** — create and refresh PRs; a defect resolves only once Defect Drainer checks on GitHub that the merged pull request is the proven fix. Each fix round records the agent skills used and its token cost per model.  
 
 ## Platform
 
@@ -43,7 +43,7 @@ flowchart LR
 - **Control plane** — one static Go binary with the operator console embedded: organizations, projects, inventory, intake, evidence, batch jobs and PR status. Released as a container image and deployed through Deploybot.  
 - **Console** — SvelteKit, usable on phones: onboarding by app, defects, jobs and live logs, evidence review, analytics and per-repo settings. A job's Chat tab sends messages, images and links to the agent while it works, and an interactive job lets the agent ask questions.  
 - **Sign-in and tenancy** — Google sign-in, self-serve organizations, roles, per-project tokens and an audit log.  
-- **MCP server** — OAuth-secured, so a user's own agent (Claude Code, a cloud session or any MCP client) signs in as the user to list, claim and report defects, read the same brief a batch job gets, attach evidence and submit a branch. A claim belongs to the session that took it, and Defect Drainer verifies the submitted branch with its own checks and reviewer.  
+- **MCP server** — OAuth-secured, so a user's own agent (Claude Code, a cloud session or any MCP client) signs in as the user to list, claim and report defects, read the same brief a batch job gets, attach full-size screenshots and submit a branch. A claim belongs to the session that took it, and Defect Drainer verifies the submitted branch with its own checks and reviewer. An agent can also ask the reviewer to look at a pushed branch without claiming anything, and follow a running job and message its agent while a person watches. One connection can cover several organisations, or only the projects a person picks.  
 - **Worker (open source, first release coming; release candidates on GitHub)** — runs on a host the user owns, enrols once with a one-time token, connects out only, and takes only the jobs its root-owned local policy allows. Each job runs the coding agent in an OS sandbox denied the host's credentials, with per-job resource limits, a syscall filter and short-lived per-job GitHub tokens, and reports cost per model.  
 - **Agents** — pluggable adapters for coding-agent CLIs: Claude Code on workers, and Claude Code or Grok on an operator's own machine.  
 

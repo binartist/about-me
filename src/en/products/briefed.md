@@ -1,18 +1,17 @@
-# Briefed — Your tech job search, briefed
+# Briefed — Tailored job applications, written from your real record
 
 **Period:** August 2026–Present  
 **Ownership:** Founder-led  
 **Role:** Founder / full-stack AI engineer  
-**Live:** [briefed.cv](https://briefed.cv)
+**Live:** [briefed.cv](https://briefed.cv) · app at [app.briefed.cv](https://app.briefed.cv)
 
-Your tech job search, briefed. Briefed is an AI assistant for tech job seekers: briefings from real applicants on the tech job ads you face, and CVs and cover letters built only from your own record. You chat with it to read a job ad, check it before applying, track the application and write a tailored CV, and every record it offers waits for your confirmation.
+Tailored job applications, written from your real record. Paste a job ad: Briefed saves it, writes a CV and cover letter from your career profile, scores the CV out of 100 and keeps track of the application. Its agent saves nothing until you approve it.
 
 What the landing page at briefed.cv promises:
 
-- **Sound familiar?** Ghost ads that keep coming back with no reply, applications you lose track of, and interviews you walk into blind.  
-- **What Briefed offers** — job ads shared and marked by real applicants (reposts and warning signs); an assistant that does the legwork (saves ads, tailors CVs, tracks every application); and interview briefings from real applicants, coming soon.  
-- **What Briefed guards** — your truth (CVs built only from your own record), your identity (contact details reach the AI only as placeholders) and your say (nothing added to your record or shared without your yes).  
-
+- **From job ad to application in five steps** — paste the ad, a link or a PDF; save it, with any warning signs quoted (no employer named, pay below the minimum wage, a request for money or ID, a messaging app as the only contact); get a CV and cover letter written from your profile and a CV template; get a score out of 100 with each line to fix; then download the CV as a PDF and track the application from Draft to Offer.  
+- **What its AI can and cannot do** — it sees your contact details only as placeholders, writes only from your career profile (a line your profile doesn't back up counts against the score), saves nothing without your yes, and an assistant you connect gets only the permissions you tick.  
+- **Also in Briefed** — interview rehearsal from your notes with a mock interview in chat, and a Library of notes and files that the chat can read.  
 
 <figure class="product-loop"><img src="../icons/loop_briefed.svg" width="400" height="400" alt="" style="display:block;width:100%;max-width:22rem;height:auto;margin:0 auto" /><figcaption style="text-align:center;font-size:.85em;color:#5b6270">How Briefed works, around your own record.</figcaption></figure>
 
@@ -20,32 +19,34 @@ What the landing page at briefed.cv promises:
 
 ```mermaid
 flowchart LR
-  User[User] --> Web[SvelteKit app]
-  Web --> API[Fastify API]
-  Apps[Connected AI apps] -->|MCP, OAuth| API
-  API --> Auth[Better Auth]
-  API --> Chat[Chat agent]
+  User[User] --> App[SvelteKit app, served by Go]
+  Apps[Connected AI apps] -->|MCP, OAuth| MCP[MCP server]
+  App --> API[Go API]
+  MCP --> API
+  API --> Chat[Chat agent on Claude]
   Chat --> Fetch[SSRF-guarded job ad reader]
-  Chat --> Postings[Job postings and shared ads]
-  Chat --> Applications[Applications]
-  Chat --> Docs[CVs and cover letters]
+  Chat --> Postings[Job postings]
+  Chat --> Docs[CVs, cover letters and templates]
   Chat --> Lib[Career profile and Library]
-  API --> Surveys[Surveys]
+  API --> Review[CV score and review]
+  API --> Approvals[Approvals for assistant changes]
   API --> DB[(PostgreSQL)]
+  Site[Landing site on Cloudflare Pages] -.-> App
 ```
 
-- **Job ads** — reads an ad from a link, PDF or pasted text, including script-rendered career sites. Posting checks flag requirements that could rule you out, and shared ads carry marks from real applicants such as reposts and warning signs.  
-- **Applications** — tracked from an ad or by hand, with a progress timeline of real dates, notes per posting and application, and a Submitted mark on the CV that was sent.  
-- **CVs and cover letters** — tailored per posting as reviewable drafts that follow your own CV templates, editable by hand, with a draft panel beside the chat.  
-- **Chat agent** — reads every card it put on screen, lets you correct a proposal before saving it, adapts its reasoning effort per turn with a "Think harder" rerun, and loads built-in skills.  
+- **One Go server** — in December 2026 the Node (Fastify) API was rewritten in Go, route by route, against a contract suite that recorded the old server's answers, then switched over with no change for users. The same server now serves the SvelteKit app as a static build, and the public landing site runs separately on Cloudflare Pages.  
+- **Chat agent** — runs on Claude: Haiku on the Free plan, Sonnet or Opus on Pro. It reads every card it put on screen, offers each record on a card you correct and approve, and loads built-in skills such as interview rehearsal. It can now add and change your CV templates too, saved only when you press Save.  
+- **Job ads** — read from a link, PDF or pasted text, including script-rendered career sites; saving one quotes its warning signs.  
+- **CVs and cover letters** — written per posting from your career profile and your own CV templates. Each saved CV gets a score out of 100 for accuracy, fit, coverage, and length and format, with each line to fix quoted, and downloads as a PDF named after you, the role and the date.  
 - **Grounding checks** — titles, years and the key technologies line are checked against your own record, so the agent cannot invent experience.  
-- **Connected AI apps** — an MCP server with OAuth lets your own AI apps read your job postings, applications, career profile, CVs and Library, and, with your permission, save job postings, record applications and their status, save tailored CVs and cover letters, and write Library notes; each app is revocable under Settings.  
-- **Surveys** — branching questions, public answer pages that need no account, and results shared with respondents.  
-- **Security** — multi-account isolation, Better Auth sign-in with email or Google, and an SSRF-guarded link fetcher.  
+- **Applications** — tracked from an ad or by hand, with a timeline of real dates, notes, and a Submitted mark on the CV that was sent.  
+- **Connected AI apps** — an MCP server with its own OAuth sign-in lets your AI assistant read your postings, applications, profile, CVs and Library and, with the permissions you tick, save postings and CVs, track applications, review a CV with its own model, export a PDF or talk to Briefed's agent. By default an assistant's edits and deletes wait for you to approve them on a page in Briefed.  
+- **Usage and plans** — a monthly AI allowance per plan, shown as a meter, with what's new in each release readable in the app and over MCP.  
+- **Security** — multi-account isolation, email or Google sign-in on the shared product kit's sessions, contact details kept out of every AI prompt, and an SSRF-guarded link fetcher.  
 
 ## My contribution
 
-- Product, agent and platform design end to end.  
-- Over 5,000 automated tests covering the grounding guards, SSRF rules and cross-account isolation.
+- Product, agent and platform design end to end, and the Node-to-Go rewrite.  
+- 2,500+ automated tests across the Go server and the web app, plus a contract suite that checks every route over HTTP.
 
-**Key technologies:** TypeScript, SvelteKit 2 / Svelte 5, Tailwind CSS 4, Fastify 5, Drizzle ORM, PostgreSQL (Supabase), Better Auth, Vercel AI SDK, MCP, OAuth, Zod 4, Vitest, Vercel
+**Key technologies:** Go, PostgreSQL (Supabase), Claude (Anthropic API), MCP, OAuth, SvelteKit 2 / Svelte 5, TypeScript, Tailwind CSS 4, Vitest, Vercel, Cloudflare Pages
