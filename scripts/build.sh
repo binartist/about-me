@@ -169,6 +169,11 @@ elif [ -f assets/avatar.jpg ]; then
     echo "wrote dist/en/avatar.jpg (from assets/)"
 fi
 # Homepage product marks (column headers). Same copy pattern as avatar.jpg.
+if [ -d src/en/videos ]; then
+    mkdir -p dist/en/videos
+    cp -a src/en/videos/. dist/en/videos/
+    echo "wrote dist/en/videos/"
+fi
 if [ -d src/en/icons ]; then
     mkdir -p dist/en/icons
     cp -a src/en/icons/. dist/en/icons/

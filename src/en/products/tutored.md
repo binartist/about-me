@@ -10,7 +10,7 @@
 <li><span>Status</span>Live at <a href="https://tutored.app">tutored.app</a></li>
 </ul>
 
-<figure class="film"><video controls playsinline preload="none" width="1280" height="720" poster="../icons/video_tutored.jpg" aria-label="What Tutored does, in about a minute, with sound"><source src="https://tutored.app/_app/immutable/assets/tutored-pitch.50bDWqcO.mp4" type="video/mp4" /></video><figcaption>One minute, with sound. The learner and her messages are made up.</figcaption></figure>
+<figure class="film"><video controls playsinline preload="none" width="1280" height="720" poster="../icons/video_tutored.jpg" aria-label="What Tutored does, in about a minute, with sound"><source src="../videos/tutored.mp4?v=1" type="video/mp4" /></video><figcaption>One minute, with sound. The learner and her messages are made up.</figcaption></figure>
 
 ## The problem
 

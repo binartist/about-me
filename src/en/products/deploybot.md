@@ -11,7 +11,7 @@
 <li><span>Code</span>Open source</li>
 </ul>
 
-<figure class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="../icons/video_deploybot.jpg?v=2" aria-label="Why let AI release software with Deploybot, in about a minute, with sound"><source src="https://deploybot.dev/video/pitch-1.mp4" type="video/mp4" /></video><figcaption>One minute, with sound. The screens in it are illustrative.</figcaption></figure>
+<figure class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="../icons/video_deploybot.jpg?v=2" aria-label="Why let AI release software with Deploybot, in about a minute, with sound"><source src="../videos/deploybot.mp4?v=1" type="video/mp4" /></video><figcaption>One minute, with sound. The screens in it are illustrative.</figcaption></figure>
 
 ## The problem
 

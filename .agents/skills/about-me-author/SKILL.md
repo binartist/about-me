@@ -45,7 +45,7 @@ No over-state, miss-state, or under-state relative to those sources — except t
 Written for someone in HR who is considering Joe, as easy to read as a landing page. `src/en/products/briefed.md` is the model.
 
 1. `# Name`, then a `tagline`, a one- or two-sentence `lead`, and the `facts` list (role, dates, status or client)
-2. The product's video, where it has one
+2. The product's video, where it has one (our own copy in `src/en/videos/<product>.mp4`; after a new cut, replace the file, its picture `src/en/icons/video_<product>.jpg`, and raise the `?v=` number on the card and the page)
 3. `## The problem`, then what the product does (`tiles`) or its results
 4. `## What I did`, in plain words, and optionally `## What it shows`
 5. A closed `details.technical` section, "Technical details, for engineers", ending with one **Technologies** line

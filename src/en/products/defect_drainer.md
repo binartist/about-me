@@ -11,7 +11,7 @@
 <li><span>Code</span>Partly open source</li>
 </ul>
 
-<figure class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="../icons/video_defect_drainer.jpg?v=2" aria-label="Why Defect Drainer asks to see the fix, in about a minute, with sound"><source src="https://defectdrainer.com/video/pitch-2.mp4" type="video/mp4" /></video><figcaption>One minute, with sound. The shop, problems and names in it are made up.</figcaption></figure>
+<figure class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="../icons/video_defect_drainer.jpg?v=2" aria-label="Why Defect Drainer asks to see the fix, in about a minute, with sound"><source src="../videos/defect_drainer.mp4?v=1" type="video/mp4" /></video><figcaption>One minute, with sound. The shop, problems and names in it are made up.</figcaption></figure>
 
 ## The problem
 
