@@ -185,6 +185,37 @@
     .links a:hover { text-decoration: underline; }
     .card-loop { margin: .15rem auto .1rem; width: 100%; max-width: 15rem; }
     .card-loop img { display: block; width: 100%; height: auto; }
+    .card-video { display: grid; place-items: center; max-width: none; min-height: 15rem; }
+    .card-video > * { grid-area: 1 / 1; }
+    .card-video img { max-width: 15rem; }
+    .card-play {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      max-width: 15rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      text-decoration: none;
+    }
+    .card-play:focus-visible { border-radius: 50%; }
+    .play-cover {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .3rem;
+      width: 48%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #fbfbfd;
+      color: #1b1f27;
+      font-size: .74rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .play-cover svg { width: 56px; height: 56px; fill: #9d4400; }
+    .card-play:hover .play-cover svg { fill: #7a3500; }
+    .card-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: #f3f4ee; }
     .card-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -286,7 +317,12 @@
                 <h3><a href="products/skill_forge.html">Skill Forge</a></h3>
               </div>
             </div>
-            <figure class="card-loop"><img src="icons/card_skill_forge.svg" width="400" height="400" alt="How Skill Forge works: capture how your team works, apply it everywhere, measure it (usage tracking is live, version checks are coming), improve it and share it." loading="lazy" /></figure>
+            <figure class="card-loop card-video">
+              <img src="icons/card_skill_forge.svg" width="400" height="400" alt="How Skill Forge works: capture how your team works, apply it everywhere, measure it (usage tracking is live, version checks are coming), improve it and share it." loading="lazy" />
+              <a class="card-play" href="https://skillforgecloud.com/video/pitch-voice.mp4" aria-label="Play the Skill Forge video, about 1 minute, with sound">
+                <span class="play-cover" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM9.5 7v10l8-5z"/></svg>1-minute video</span>
+              </a>
+            </figure>
             <p class="headline">A skill only matters if it works in your workflow</p>
             <p class="summary">Bring your own skills: the know-how that shapes how AI coding assistants review, test and ship. Teams use the same skills in Claude Code, Codex, Copilot CLI and Grok, and improve them version by version.</p>
             <ul class="points"><li>84 public skills, most of them grown from real workflows, not templates, plus reviewed skills from other authors</li><li>Skill Forge Cloud is live: see which skills your AI assistants use, compare versions in real use, and get the right skills suggested for each task</li></ul>
@@ -485,6 +521,24 @@
       <a href="products/index.html">All product pages</a>
     </footer>
   </div>
+<script>
+  // Swap a card's ring for its video on click. Without JavaScript the link opens the video itself.
+  for (const link of document.querySelectorAll('.card-play')) {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const video = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.setAttribute('aria-label', link.getAttribute('aria-label').replace(/^Play the /, ''));
+      video.addEventListener('error', () => { location.href = link.href; }, { once: true });
+      video.src = link.href;
+      link.parentElement.replaceChildren(video);
+      video.focus();
+      video.play().catch(() => {}); // If the browser refuses, its own controls are there.
+    });
+  }
+</script>
 <script data-goatcounter="https://binartist.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>
