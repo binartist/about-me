@@ -213,9 +213,14 @@
       font-weight: 600;
       line-height: 1.2;
     }
-    .play-cover svg { width: 56px; height: 56px; fill: #9d4400; }
-    .card-play:hover .play-cover svg { fill: #7a3500; }
+    .play-cover svg { width: 56px; height: 56px; fill: var(--play, #9d4400); }
+    .card-play:hover .play-cover svg { filter: brightness(.8); }
     .card-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; background: #f3f4ee; }
+    .card-poster { min-height: 0; aspect-ratio: 16 / 9; }
+    .card-poster img { max-width: none; border-radius: 8px; border: 1px solid var(--border); }
+    .card-poster .card-play { max-width: none; height: 100%; aspect-ratio: auto; border-radius: 8px; }
+    .card-poster .play-cover { width: auto; background: none; }
+    .card-poster .play-cover svg { background: #fff; border-radius: 50%; box-shadow: 0 2px 10px rgba(0, 0, 0, .3); }
     .card-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -273,7 +278,7 @@
         <div>
           <h1>Joe Zhou</h1>
           <p class="role">Full-stack AI engineer · Auckland, New Zealand</p>
-          <p class="intro">15+ years building software end to end, from mobile apps to cloud platforms. I delivered AI, IoT and e-commerce systems for IBM clients such as Maersk, KONE and Oriflame, and now design, build and run my own AI products: Briefed, Tutored and the Agentic SDLC Suite.</p>
+          <p class="intro">15+ years building software end to end, from mobile apps to cloud platforms. I delivered AI, connected-equipment and online retail systems for IBM clients such as Maersk, KONE and Oriflame. Now I design, build and run my own AI products: Briefed for job seekers, Tutored for language learners, and the Agentic SDLC Suite for teams that build software with AI.</p>
           <ul class="skills" aria-label="Key skills">
             <li>AI products and agents</li>
             <li>AI-assisted software delivery</li>
@@ -290,30 +295,35 @@
     <main id="work">
       <section class="group" aria-labelledby="g-founder">
         <h2 id="g-founder">Founder-led</h2>
-        <p class="group-note">Products I design, build and run, all in active development.</p>
-        <h3 class="sub" id="sdlc">The Agentic SDLC Suite: develop, prove, ship</h3>
+        <p class="group-note">Products I design, build and run myself. Four of them have a one-minute video: press play on the card.</p>
+        <h3 class="sub" id="sdlc">The Agentic SDLC Suite · building software with AI, under control</h3>
         <div class="cards">
           <article class="card">
             <div class="card-head">
               <span class="card-icon card-icon-logo" aria-hidden="true"><img src="icons/deploybot.svg?v=2" width="36" height="36" alt="" /></span>
               <div>
-                <p class="kicker">SDLC · deploy and operate</p>
+                <p class="kicker">Releasing software</p>
                 <h3><a href="products/deploybot.html">Deploybot</a></h3>
               </div>
             </div>
-            <figure class="card-loop"><img src="icons/card_deploybot.svg" width="400" height="400" alt="How Deploybot works: an AI assistant asks, Deploybot plans with approved apps only, a person approves, it releases to your servers, and it checks the result with an automatic undo." loading="lazy" /></figure>
+            <figure class="card-loop card-video" style="--play:#714ca6">
+              <img src="icons/card_deploybot.svg" width="400" height="400" alt="How Deploybot works: an AI assistant asks, Deploybot plans with approved apps only, a person approves, it releases to your servers, and it checks the result with an automatic undo." loading="lazy" />
+              <a class="card-play" href="https://deploybot.dev/video/pitch-1.mp4" aria-label="Play the Deploybot video, about 1 minute, with sound">
+                <span class="play-cover" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM9.5 7v10l8-5z"/></svg>1-minute video</span>
+              </a>
+            </figure>
             <p class="headline">Let AI run your servers, without the keys</p>
-            <p class="summary">Any AI assistant can release and run software on a team's own servers without being handed passwords or keys. It can only use what the team has approved, acts as the person who asked, and waits for a yes before anything changes.</p>
-            <ul class="points"><li>Every change shows its plan first, and a release that goes wrong rolls back on its own</li><li>From a home server to the cloud; a new server joins with one approval link, and it works from a phone</li></ul>
+            <p class="summary">Companies want AI assistants to release their software, but not to hand over the keys to their systems. With Deploybot, the assistant does the job when asked and never holds those keys.</p>
+            <ul class="points"><li>A new version that fails its health check is swapped back to the last good one, even overnight</li><li>People type passwords on a private page, so the AI chat never sees them</li></ul>
             <ul class="chips" aria-label="Platforms"><li class="chip">Web</li><li class="chip">Backend</li><li class="chip">Cloud</li><li class="chip">Data</li><li class="chip">AI</li></ul>
-            <p class="meta">January 2024–present · Open source (AGPL-3.0 server, Apache-2.0 agent)</p>
+            <p class="meta">January 2024–present · Open source</p>
             <p class="links"><a class="more" href="products/deploybot.html">Read the briefing<span aria-hidden="true"> →</span></a><a class="live" href="https://deploybot.dev">deploybot.dev</a></p>
           </article>
           <article class="card">
             <div class="card-head">
               <span class="card-icon card-icon-logo" aria-hidden="true"><img src="icons/skill_forge.svg?v=2" width="36" height="36" alt="" /></span>
               <div>
-                <p class="kicker">SDLC · develop</p>
+                <p class="kicker">Team know-how for AI</p>
                 <h3><a href="products/skill_forge.html">Skill Forge</a></h3>
               </div>
             </div>
@@ -324,42 +334,53 @@
               </a>
             </figure>
             <p class="headline">A skill only matters if it works in your workflow</p>
-            <p class="summary">Bring your own skills: the know-how that shapes how AI coding assistants review, test and ship. Teams use the same skills in Claude Code, Codex, Copilot CLI and Grok Build, and improve them version by version.</p>
-            <ul class="points"><li>More than 80 public skills, most of them grown from real workflows, not templates, plus reviewed skills from other authors</li><li>Skill Forge Cloud is live: see which skills your AI assistants use, compare versions in real use, and get the right skills suggested for each task</li></ul>
+            <p class="summary">A “skill” is a written guide that shows an AI coding assistant how your team works. Skill Forge gives every project the same checked guides, and shows which ones are worth keeping.</p>
+            <ul class="points"><li>Compares two ways of working on the same real task: which one passes, what it cost and how long it took</li><li>More than 80 public skills, most of them grown from real projects</li></ul>
             <ul class="chips" aria-label="Platforms"><li class="chip">Web</li><li class="chip">Backend</li><li class="chip">Cloud</li><li class="chip">Data</li><li class="chip">AI</li></ul>
-            <p class="meta">June 2026–present · Open source (Apache-2.0)</p>
+            <p class="meta">June 2026–present · Open source</p>
             <p class="links"><a class="more" href="products/skill_forge.html">Read the briefing<span aria-hidden="true"> →</span></a><a class="live" href="https://skillforgecloud.com">skillforgecloud.com</a></p>
           </article>
           <article class="card">
             <div class="card-head">
               <span class="card-icon card-icon-logo" aria-hidden="true"><img src="icons/defect_drainer.svg?v=2" width="36" height="36" alt="" /></span>
               <div>
-                <p class="kicker">SDLC · test and fix</p>
+                <p class="kicker">Fixing problems</p>
                 <h3><a href="products/defect_drainer.html">Defect Drainer</a></h3>
               </div>
             </div>
-            <figure class="card-loop"><img src="icons/card_defect_drainer.svg" width="400" height="400" alt="How Defect Drainer works: report, assign, fix, prove, deliver and learn; bugs fixed by AI and proven before review." loading="lazy" /></figure>
-            <p class="headline">Your bug backlog, fixed by agents and proven before you review</p>
-            <p class="summary">Anyone can report a bug, in plain words with screenshots. An AI coding agent fixes it, and Defect Drainer checks the fix itself, so the team only reviews fixes that already pass.</p>
-            <ul class="points"><li>Testers and customers report without a developer account, test plans run by an agent file their own failures, and the team's own AI assistant can work the list too</li><li>A bug closes only when its proven fix is approved</li></ul>
+            <figure class="card-loop card-video" style="--play:#0f6e56">
+              <img src="icons/card_defect_drainer.svg?v=2" width="400" height="400" alt="How Defect Drainer works: someone reports a bug, one AI assistant takes it, fixes it and shows the result, then the team reviews the fix and the bug is closed." loading="lazy" />
+              <a class="card-play" href="https://defectdrainer.com/video/pitch.mp4" aria-label="Play the Defect Drainer video, about 1 minute, with sound">
+                <span class="play-cover" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM9.5 7v10l8-5z"/></svg>1-minute video</span>
+              </a>
+            </figure>
+            <p class="headline">Agents say it's fixed. Defect Drainer makes them show you.</p>
+            <p class="summary">When AI assistants (“agents”) fix software problems, someone still has to check the work. Here every fix comes back with a picture of the result, or a note saying why nothing changed on screen.</p>
+            <ul class="points"><li>Testers report problems in plain words, with no access to the company's code</li><li>One assistant works on each problem at a time, and the team decides what goes live</li></ul>
             <ul class="chips" aria-label="Platforms"><li class="chip">Web</li><li class="chip">Backend</li><li class="chip">Cloud</li><li class="chip">Data</li><li class="chip">AI</li></ul>
-            <p class="meta">August 2026–present · Closed-source control plane, open-source worker (Apache-2.0)</p>
+            <p class="meta">August 2026–present · Partly open source</p>
             <p class="links"><a class="more" href="products/defect_drainer.html">Read the briefing<span aria-hidden="true"> →</span></a><a class="live" href="https://defectdrainer.com">defectdrainer.com</a></p>
           </article>
         </div>
-        <h3 class="sub">AI products · job search and language learning</h3>
+        <h3 class="sub">AI products for everyday people · job applications and language learning</h3>
         <div class="cards">
           <article class="card">
             <div class="card-head">
               <span class="card-icon card-icon-logo" aria-hidden="true"><img src="icons/briefed.svg?v=2" width="36" height="36" alt="" /></span>
               <div>
-                <p class="kicker">Career</p>
+                <p class="kicker">Job applications</p>
                 <h3><a href="products/briefed.html">Briefed</a></h3>
               </div>
             </div>
-            <p class="headline">Tailored job applications, written from your real record</p>
-            <p class="summary">Paste a job ad. Briefed saves it, writes a CV and cover letter from your career profile, scores the CV out of 100 and keeps track of the application. Its AI saves nothing until you approve it.</p>
-            <ul class="card-grid card-grid-briefed" aria-label="What you get"><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><span class="tile-text"><strong>Job ads saved</strong>Warning signs pointed out</span></li><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="tile-text"><strong>Tailored CVs and letters</strong>Written only from your own profile</span></li><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/></svg></span><span class="tile-text"><strong>A score out of 100</strong>With each line to fix</span></li><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="tile-text"><strong>Every application tracked</strong>From draft to offer, with a PDF CV</span></li></ul>
+            <figure class="card-loop card-video card-poster" style="--play:#1a3c5e">
+              <img src="icons/video_briefed.jpg" width="960" height="540" alt="A drawing from the video: a job ad on the left, and the short brief Briefed makes from it on the right." loading="lazy" />
+              <a class="card-play" href="https://briefed.cv/marketing/pitch.mp4" aria-label="Play the Briefed video, about 1 minute, with sound">
+                <span class="play-cover" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM9.5 7v10l8-5z"/></svg></span>
+              </a>
+            </figure>
+            <p class="headline">Get briefed for every job.</p>
+            <p class="summary">Applying for many jobs means tailoring, tracking and preparing, again and again. Briefed helps with each step, and its AI saves nothing without a yes. People choose the jobs and send each application themselves.</p>
+            <ul class="card-grid card-grid-briefed" aria-label="What you get"><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><span class="tile-text"><strong>Sums up the job ad</strong>With what to check before applying</span></li><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="tile-text"><strong>Writes a CV and letter</strong>From your real work record</span></li><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/></svg></span><span class="tile-text"><strong>Prepares you for interviews</strong>Practice questions from your notes</span></li><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="tile-text"><strong>Tracks every application</strong>One list, from draft to offer</span></li></ul>
             <ul class="chips" aria-label="Platforms"><li class="chip">Web</li><li class="chip">Backend</li><li class="chip">Cloud</li><li class="chip">Data</li><li class="chip">AI</li></ul>
             <p class="meta">August 2026–present</p>
             <p class="links"><a class="more" href="products/briefed.html">Read the briefing<span aria-hidden="true"> →</span></a><a class="live" href="https://briefed.cv">briefed.cv</a></p>
@@ -373,8 +394,8 @@
               </div>
             </div>
             <p class="headline">Bring your own material. Speak your language. Learn your way.</p>
-            <p class="summary">Snap a textbook page, save a clip you like, or ask about a word you just heard. Pip, a kiwi coach, explains it in the language you know best, turns it into practice that suits you, and keeps every word you learn. Tutored Ops, its operations side, turns textbooks into illustrated courses.</p>
-            <ul class="card-grid card-grid-tutored" aria-label="What you get"><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span class="tile-text"><strong>A coach in your language</strong>Pip explains in the language you know best</span></li><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="tile-text"><strong>Practise your way</strong>Read Aloud, Dictation and Translation</span></li><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></span><span class="tile-text"><strong>Review on time</strong>Saved words and mistakes come back</span></li><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span><span class="tile-text"><strong>Five app languages</strong>Practise 20+, with your own AI assistants</span></li></ul>
+            <p class="summary">Snap a textbook page, save a clip you like, or ask about a word you just heard. Pip, the AI coach, explains it in the language you know best, turns it into practice and keeps every word you learn. Behind it, Tutored Ops helps course teams turn textbooks into illustrated courses.</p>
+            <ul class="card-grid card-grid-tutored" aria-label="What you get"><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span class="tile-text"><strong>A coach in your language</strong>Pip explains in the language you know best</span></li><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="tile-text"><strong>Practise your way</strong>Out loud, by ear, on paper or by translating</span></li><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg></span><span class="tile-text"><strong>Review on time</strong>Saved words and mistakes come back</span></li><li class="tile"><span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span><span class="tile-text"><strong>Five app languages</strong>And more than 20 to practise</span></li></ul>
             <ul class="chips" aria-label="Platforms"><li class="chip chip-planned" title="Mobile app in internal testing">Mobile <span>planned</span></li><li class="chip">Web</li><li class="chip">Backend</li><li class="chip">Cloud</li><li class="chip">Data</li><li class="chip">AI</li></ul>
             <p class="meta">July 2026–present</p>
             <p class="links"><a class="more" href="products/tutored.html">Read the briefing<span aria-hidden="true"> →</span></a><a class="live" href="https://tutored.app">tutored.app</a></p>
@@ -384,19 +405,19 @@
 
       <section class="group" aria-labelledby="g-ibm">
         <h2 id="g-ibm">IBM client delivery</h2>
-        <p class="group-note">Logistics, industrial IoT and retail, delivered for IBM clients.</p>
+        <p class="group-note">Shipping, elevators and online retail, delivered for IBM clients.</p>
         <div class="cards">
           <article class="card">
             <div class="card-head">
               <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 8v8M8 6.8c4.2.4 4.2 4.4 8 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
               <div>
-                <p class="kicker">Maersk · logistics and EDI</p>
+                <p class="kicker">Maersk · shipping</p>
                 <h3><a href="products/edi.html">MapGenie</a></h3>
               </div>
             </div>
-            <p class="headline">AI-driven logistics and EDI automation</p>
-            <p class="summary">Automation for logistics messages, EDI transactions and partner onboarding, combining a RAG knowledge base, agentic workflows and human-in-the-loop review.</p>
-            <ul class="points"><li>Mapping change effort cut from about 23 hours to 30 minutes after the February 2026 go-live</li><li>About 46× throughput, with zero AI-generated production incidents since launch</li></ul>
+            <p class="headline">Connecting shipping partners faster, with AI</p>
+            <p class="summary">Every shipping partner sends its orders and documents in its own format. MapGenie uses AI to match them to one standard, and an expert reviews the result.</p>
+            <ul class="points"><li>Changing a partner set-up went from about 23 hours to 30 minutes after the February 2026 launch</li><li>About 46 times more work handled, and no live incidents caused by the AI since launch</li><li>Won in three Danish Digital Award categories</li></ul>
             <ul class="chips" aria-label="Platforms"><li class="chip">Web</li><li class="chip">Backend</li><li class="chip">Cloud</li><li class="chip">Data</li><li class="chip">AI</li></ul>
             <p class="meta">April 2025–June 2026 · Senior Application Architect / AI Engineer</p>
             <p class="links"><a class="more" href="products/edi.html">Read the briefing<span aria-hidden="true"> →</span></a></p>
@@ -405,12 +426,13 @@
             <div class="card-head">
               <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V6h8v14M12 20V10h8v10M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 9h2M7 13h2M15 13h2M15 16h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
               <div>
-                <p class="kicker">KONE · elevator and escalator IoT</p>
-                <h3><a href="products/kone.html">Watson IoT to AWS IoT</a></h3>
+                <p class="kicker">KONE · elevators and escalators</p>
+                <h3><a href="products/kone.html">Connected elevator platform</a></h3>
               </div>
             </div>
-            <p class="headline">Cloud migration of a connected-services platform</p>
-            <p class="summary">Re-platformed KONE's 24/7 Connected Services, which watch elevator and escalator telemetry for predictive maintenance, from IBM Watson IoT to cloud-native AWS IoT.</p>
+            <p class="headline">Moving round-the-clock monitoring to a new cloud</p>
+            <p class="summary">KONE watches its elevators and escalators around the clock to catch faults early. I designed the new cloud platform for that service and led the move of its connected equipment, with little disruption.</p>
+            <ul class="points"><li>Problems reported by customers fell by more than 40%</li><li>Room for about 5 times more connected equipment</li></ul>
             <ul class="chips" aria-label="Platforms"><li class="chip">Cloud</li><li class="chip">Data</li></ul>
             <p class="meta">January 2020–December 2021 · Cloud Native Application Architect</p>
             <p class="links"><a class="more" href="products/kone.html">Read the briefing<span aria-hidden="true"> →</span></a></p>
@@ -419,12 +441,12 @@
             <div class="card-head">
               <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
               <div>
-                <p class="kicker">Oriflame · cosmetics e-commerce</p>
+                <p class="kicker">Oriflame · beauty retail</p>
                 <h3><a href="products/glob_ecom.html">Global e-commerce</a></h3>
               </div>
             </div>
             <p class="headline">Global services, local experience in China</p>
-            <p class="summary">Reused global identity, product and order services for a cosmetics direct seller in China, while keeping the experience fast, local and compliant in its data handling.</p>
+            <p class="summary">A global cosmetics company needed its worldwide product and order systems to feel fast and local in China, and to follow local rules for customer data. I led the mobile side of that work.</p>
             <ul class="chips" aria-label="Platforms"><li class="chip">Mobile</li><li class="chip">Web</li><li class="chip">Backend</li><li class="chip">Cloud</li></ul>
             <p class="meta">April 2017–December 2019 · Mobile Application Architect</p>
             <p class="links"><a class="more" href="products/glob_ecom.html">Read the briefing<span aria-hidden="true"> →</span></a></p>
@@ -434,7 +456,7 @@
 
       <section class="group" aria-labelledby="g-contract">
         <h2 id="g-contract">Contract</h2>
-        <p class="group-note">Pet services, investment analytics, AI platforms and automotive.</p>
+        <p class="group-note">Pet services, investment research, AI platforms and cars.</p>
         <div class="cards">
           <article class="card">
             <div class="card-head">
@@ -444,8 +466,9 @@
                 <h3><a href="products/pet_ecom.html">Mohiguide</a></h3>
               </div>
             </div>
-            <p class="headline">Pet services online-to-offline platform</p>
-            <p class="summary">Content, shops, events, vouchers, commerce and community for pet owners and operators, across mobile, web and admin on a Go services backend.</p>
+            <p class="headline">One platform for pet owners and pet businesses</p>
+            <p class="summary">Articles, shops, events, vouchers and community in one place, for pet owners and the businesses that serve them. I built it end to end: the phone app, the website and the staff tools.</p>
+            <ul class="points"><li>About 3 times more event capacity, with no extra staff</li></ul>
             <ul class="chips" aria-label="Platforms"><li class="chip">Mobile</li><li class="chip">Web</li><li class="chip">Backend</li><li class="chip">Cloud</li></ul>
             <p class="meta">February 2022–October 2026 · Full-stack product engineer</p>
             <p class="links"><a class="more" href="products/pet_ecom.html">Read the briefing<span aria-hidden="true"> →</span></a><a class="live" href="https://mohiguide.com">mohiguide.com</a></p>
@@ -454,12 +477,12 @@
             <div class="card-head">
               <span class="card-icon card-icon-logo" aria-hidden="true"><img src="icons/olilo.svg" width="36" height="36" alt="" /></span>
               <div>
-                <p class="kicker">Investment analytics</p>
+                <p class="kicker">Investment research</p>
                 <h3><a href="products/olilo.html">Olilo</a></h3>
               </div>
             </div>
-            <p class="headline">SEC 13F portfolio analytics</p>
-            <p class="summary">Ingests, enriches and visualises SEC Form 13F filings so users can compare institutional portfolios by sector and holdings, with LLM-powered insight reports.</p>
+            <p class="headline">See what the big investors hold</p>
+            <p class="summary">Large investment firms in the US must publish what they own. Olilo turns those filings into charts, so people can compare firms by industry and over time, with summaries written by AI.</p>
             <ul class="chips" aria-label="Platforms"><li class="chip">Web</li><li class="chip">Backend</li><li class="chip">Data</li><li class="chip">AI</li></ul>
             <p class="meta">April 2026–present · Full-stack product engineer</p>
             <p class="links"><a class="more" href="products/olilo.html">Read the briefing<span aria-hidden="true"> →</span></a></p>
@@ -472,8 +495,8 @@
                 <h3><a href="products/aihub.html">AIHub</a></h3>
               </div>
             </div>
-            <p class="headline">AI gateway for a white-label AI platform</p>
-            <p class="summary">The Python AI gateway behind a platform for AI marketing and education guidance: knowledge-base answers and structured reports streamed to users. Also acting DevOps.</p>
+            <p class="headline">The AI behind a platform sold under other brands</p>
+            <p class="summary">I built the part that answers questions from a company's own documents and writes reports while the user waits, for a platform covering marketing and education guidance. I also ran its hosting and releases.</p>
             <ul class="chips" aria-label="Platforms"><li class="chip">Web</li><li class="chip">Backend</li><li class="chip">Cloud</li><li class="chip">Data</li><li class="chip">AI</li></ul>
             <p class="meta">June 2025–January 2026 · AI engineer and acting DevOps</p>
             <p class="links"><a class="more" href="products/aihub.html">Read the briefing<span aria-hidden="true"> →</span></a></p>
@@ -482,12 +505,12 @@
             <div class="card-head">
               <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="3" width="8" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 18h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
               <div>
-                <p class="kicker">Infiniti · automotive</p>
+                <p class="kicker">Infiniti · cars</p>
                 <h3><a href="products/infiniti_owner_app.html">Gan Ai Bang</a></h3>
               </div>
             </div>
             <p class="headline">Owner app for Infiniti in China</p>
-            <p class="summary">A native iOS app that brings premium owner services to Infiniti owners on their phone, shipped on the China App Store.</p>
+            <p class="summary">An iPhone app that brings Infiniti's premium owner services to drivers in China. I built the whole app and released it on the China App Store.</p>
             <ul class="chips" aria-label="Platforms"><li class="chip">Mobile</li></ul>
             <p class="meta">January 2017–December 2018 · Contract iOS developer</p>
             <p class="links"><a class="more" href="products/infiniti_owner_app.html">Read the briefing<span aria-hidden="true"> →</span></a></p>
@@ -497,18 +520,18 @@
 
       <section class="group" aria-labelledby="g-internal">
         <h2 id="g-internal">IBM internal</h2>
-        <p class="group-note">Enterprise pre-sales.</p>
+        <p class="group-note">Tools for IBM's own sales teams.</p>
         <div class="cards">
           <article class="card">
             <div class="card-head">
               <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="3" width="12" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8h6M9 12h6M9 16h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
               <div>
-                <p class="kicker">IBM · enterprise pre-sales</p>
+                <p class="kicker">IBM · sales support</p>
                 <h3><a href="products/ibm_oa.html">IBM Enterprise OA</a></h3>
               </div>
             </div>
-            <p class="headline">Pre-sales workflow on iPhone</p>
-            <p class="summary">A native iOS app that moved IBM pre-sales approvals and updates off the desktop, with business rules kept on the server.</p>
+            <p class="headline">Sales approvals from an iPhone</p>
+            <p class="summary">An iPhone app that let IBM staff review and approve pre-sales work away from their desks.</p>
             <ul class="chips" aria-label="Platforms"><li class="chip">Mobile</li></ul>
             <p class="meta">January 2015–March 2017 · Senior iOS Developer</p>
             <p class="links"><a class="more" href="products/ibm_oa.html">Read the briefing<span aria-hidden="true"> →</span></a></p>
