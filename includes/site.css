@@ -257,6 +257,8 @@ footer.page-foot {
 }
 .facts li { margin: 0; font-weight: 600; font-size: 0.95rem; }
 .facts span { display: block; font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+.ring { margin: 1.5rem auto; max-width: 24rem; }
+.ring img { display: block; width: 100%; height: auto; }
 .film { margin: 1.25rem 0; }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--border); border-radius: 8px; }
 .film figcaption { margin-top: 0.4rem; font-size: 0.85rem; color: var(--muted); }

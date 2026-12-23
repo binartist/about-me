@@ -71,10 +71,11 @@
     }
     .intro {
       margin: .35rem 0 0;
-      max-width: 40rem;
       font-size: 1.02rem;
       line-height: 1.45;
+      padding-left: 1.15rem;
     }
+    .intro li + li { margin-top: .2rem; }
     .role {
       margin: .2rem 0 0;
       font-size: 1.02rem;
@@ -221,6 +222,8 @@
     .card-poster .card-play { max-width: none; height: 100%; aspect-ratio: auto; border-radius: 8px; }
     .card-poster .play-cover { width: auto; background: none; }
     .card-poster .play-cover svg { background: #fff; border-radius: 50%; box-shadow: 0 2px 10px rgba(0, 0, 0, .3); }
+    .play-corner .card-play { place-items: end start; padding: 0 0 2.5% 5.6%; box-sizing: border-box; }
+    .play-corner .play-cover svg { width: 48px; height: 48px; }
     .card-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -278,7 +281,11 @@
         <div>
           <h1>Joe Zhou</h1>
           <p class="role">Full-stack AI engineer · Auckland, New Zealand</p>
-          <p class="intro">15+ years building software end to end, from mobile apps to cloud platforms. I delivered AI, connected-equipment and online retail systems for IBM clients such as Maersk, KONE and Oriflame. Now I design, build and run my own AI products: Briefed for job seekers, Tutored for language learners, and the Agentic SDLC Suite for teams that build software with AI.</p>
+          <ul class="intro">
+            <li>15+ years building software end to end, from mobile apps to cloud platforms</li>
+            <li>Delivered AI, connected-equipment and online retail systems for IBM clients such as Maersk, KONE and Oriflame</li>
+            <li>Now designing, building and running my own AI products: Briefed for job seekers, Tutored for language learners, and the Agentic SDLC Suite for teams that build software with AI</li>
+          </ul>
           <ul class="skills" aria-label="Key skills">
             <li>AI products and agents</li>
             <li>AI-assisted software delivery</li>
@@ -306,10 +313,10 @@
                 <h3><a href="products/deploybot.html">Deploybot</a></h3>
               </div>
             </div>
-            <figure class="card-loop card-video" style="--play:#714ca6">
-              <img src="icons/card_deploybot.svg" width="400" height="400" alt="How Deploybot works: an AI assistant asks, Deploybot plans with approved apps only, a person approves, it releases to your servers, and it checks the result with an automatic undo." loading="lazy" />
+            <figure class="card-loop card-video card-poster play-corner" style="--play:#714ca6">
+              <img src="icons/video_deploybot.jpg?v=2" width="1280" height="720" alt="A picture from the video. It reads: Deploybot gives your agent the deploy job, not the keys." loading="lazy" />
               <a class="card-play" href="https://deploybot.dev/video/pitch-1.mp4" aria-label="Play the Deploybot video, about 1 minute, with sound">
-                <span class="play-cover" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM9.5 7v10l8-5z"/></svg>1-minute video</span>
+                <span class="play-cover" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM9.5 7v10l8-5z"/></svg></span>
               </a>
             </figure>
             <p class="headline">Let AI run your servers, without the keys</p>
@@ -327,10 +334,10 @@
                 <h3><a href="products/skill_forge.html">Skill Forge</a></h3>
               </div>
             </div>
-            <figure class="card-loop card-video">
-              <img src="icons/card_skill_forge.svg?v=2" width="400" height="400" alt="How Skill Forge works: capture how your team works, apply it everywhere, evaluate whether it helps, improve it and share it." loading="lazy" />
+            <figure class="card-loop card-video card-poster play-corner">
+              <img src="icons/video_skill_forge.jpg?v=2" width="1280" height="720" alt="A picture from the video. It reads: Keep the one that passes for less. Two set-ups did the same task, and the cheaper one is marked to keep. The numbers are illustrative." loading="lazy" />
               <a class="card-play" href="https://skillforgecloud.com/video/pitch-voice.mp4" aria-label="Play the Skill Forge video, about 1 minute, with sound">
-                <span class="play-cover" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM9.5 7v10l8-5z"/></svg>1-minute video</span>
+                <span class="play-cover" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM9.5 7v10l8-5z"/></svg></span>
               </a>
             </figure>
             <p class="headline">A skill only matters if it works in your workflow</p>
@@ -348,10 +355,10 @@
                 <h3><a href="products/defect_drainer.html">Defect Drainer</a></h3>
               </div>
             </div>
-            <figure class="card-loop card-video" style="--play:#0f6e56">
-              <img src="icons/card_defect_drainer.svg?v=2" width="400" height="400" alt="How Defect Drainer works: someone reports a bug, one AI assistant takes it, fixes it and shows the result, then the team reviews the fix and the bug is closed." loading="lazy" />
+            <figure class="card-loop card-video card-poster play-corner" style="--play:#0f6e56">
+              <img src="icons/video_defect_drainer.jpg?v=2" width="1280" height="720" alt="A picture from the video. It reads: The agent shows you the result. A fix is handed in with a picture of the corrected total." loading="lazy" />
               <a class="card-play" href="https://defectdrainer.com/video/pitch.mp4" aria-label="Play the Defect Drainer video, about 1 minute, with sound">
-                <span class="play-cover" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM9.5 7v10l8-5z"/></svg>1-minute video</span>
+                <span class="play-cover" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM9.5 7v10l8-5z"/></svg></span>
               </a>
             </figure>
             <p class="headline">Agents say it's fixed. Defect Drainer makes them show you.</p>

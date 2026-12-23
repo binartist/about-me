@@ -11,7 +11,7 @@
 <li><span>Code</span>Open source</li>
 </ul>
 
-<figure class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="../icons/video_skill_forge.jpg" aria-label="Is this skill worth it? Skill Forge, in about a minute, with sound"><source src="https://skillforgecloud.com/video/pitch-voice.mp4" type="video/mp4" /></video><figcaption>One minute, with sound. The numbers and results in it are illustrative.</figcaption></figure>
+<figure class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="../icons/video_skill_forge.jpg?v=2" aria-label="Is this skill worth it? Skill Forge, in about a minute, with sound"><source src="https://skillforgecloud.com/video/pitch-voice.mp4" type="video/mp4" /></video><figcaption>One minute, with sound. The numbers and results in it are illustrative.</figcaption></figure>
 
 ## The problem
 
@@ -25,6 +25,8 @@ Teams keep adding guides for their AI assistants, and nobody knows which ones he
 <li><strong>Reviews a change once</strong>A change is checked in one place, then reaches each project as a new version.</li>
 <li><strong>Shares what works</strong>More than 80 public skills, most of them grown from real projects.</li>
 </ul>
+
+<figure class="ring"><img src="../icons/card_skill_forge.svg?v=3" width="400" height="400" alt="How Skill Forge works: capture how your team works, apply it everywhere, evaluate whether it helps, improve it and share it." loading="lazy" /></figure>
 
 ## What I did
 

@@ -11,7 +11,7 @@
 <li><span>Code</span>Partly open source</li>
 </ul>
 
-<figure class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="../icons/video_defect_drainer.jpg" aria-label="Why Defect Drainer asks to see the fix, in about a minute, with sound"><source src="https://defectdrainer.com/video/pitch.mp4" type="video/mp4" /></video><figcaption>One minute, with sound. The shop, problems and names in it are made up.</figcaption></figure>
+<figure class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="../icons/video_defect_drainer.jpg?v=2" aria-label="Why Defect Drainer asks to see the fix, in about a minute, with sound"><source src="https://defectdrainer.com/video/pitch.mp4" type="video/mp4" /></video><figcaption>One minute, with sound. The shop, problems and names in it are made up.</figcaption></figure>
 
 ## The problem
 
@@ -25,6 +25,8 @@ An AI assistant says a problem is fixed. Is it? Someone has to open the product 
 <li><strong>Prevents double work</strong>While one assistant works on a problem, others are turned away.</li>
 <li><strong>Leaves the decision to people</strong>The team reviews each fix and decides what goes live.</li>
 </ul>
+
+<figure class="ring"><img src="../icons/card_defect_drainer.svg?v=3" width="400" height="400" alt="How Defect Drainer works: someone reports a bug, one AI assistant takes it, fixes it and shows the result, then the team reviews the fix and the bug is closed." loading="lazy" /></figure>
 
 ## What I did
 
