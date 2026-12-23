@@ -240,7 +240,8 @@
     .card-poster .play-cover { width: auto; background: none; }
     .card-poster .play-cover svg { background: #fff; border-radius: 50%; box-shadow: 0 2px 10px rgba(0, 0, 0, .3); }
     .play-corner .card-play { place-items: end start; padding: 0 0 2.5% 5.6%; box-sizing: border-box; }
-    .play-corner .play-cover svg { width: 48px; height: 48px; }
+    .play-corner .play-cover svg, .play-gap .play-cover svg, .play-low .play-cover svg { width: 48px; height: 48px; }
+    .play-low .card-play { place-items: end center; padding-bottom: 2.5%; box-sizing: border-box; }
     .card-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -352,9 +353,9 @@
                 <h3><a href="products/skill_forge.html">Skill Forge</a></h3>
               </div>
             </div>
-            <figure class="card-loop card-video card-poster play-corner">
-              <img src="icons/video_skill_forge.jpg?v=2" width="1280" height="720" alt="A picture from the video. It reads: Keep the one that passes for less. Two set-ups did the same task, and the cheaper one is marked to keep. The numbers are illustrative." loading="lazy" />
-              <a class="card-play" href="https://skillforgecloud.com/video/pitch-voice.mp4" aria-label="Play the Skill Forge video, about 1 minute, with sound">
+            <figure class="card-loop card-video card-poster play-gap">
+              <img src="icons/video_skill_forge.jpg?v=3" width="1280" height="720" alt="A picture from the video. It reads: Is this skill worth it? The same task cost $3.80 without the skill and $1.90 with it, and both passed. The numbers are illustrative." loading="lazy" />
+              <a class="card-play" href="https://skillforgecloud.com/video/pitch-voice-3.mp4" aria-label="Play the Skill Forge video, about 1 minute, with sound">
                 <span class="play-cover" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM9.5 7v10l8-5z"/></svg></span>
               </a>
             </figure>
@@ -397,9 +398,9 @@
                 <h3><a href="products/briefed.html">Briefed</a></h3>
               </div>
             </div>
-            <figure class="card-loop card-video card-poster" style="--play:#1a3c5e">
-              <img src="icons/video_briefed.jpg" width="960" height="540" alt="A drawing from the video: a job ad on the left, and the short brief Briefed makes from it on the right." loading="lazy" />
-              <a class="card-play" href="https://briefed.cv/marketing/pitch.mp4" aria-label="Play the Briefed video, about 1 minute, with sound">
+            <figure class="card-loop card-video card-poster play-low" style="--play:#1a3c5e">
+              <img src="icons/video_briefed.jpg?v=2" width="1280" height="720" alt="A drawing from the video: a job ad on the left, and the short brief Briefed makes from it on the right." loading="lazy" />
+              <a class="card-play" href="https://briefed.cv/marketing/pitch-2.mp4" aria-label="Play the Briefed video, about 1 minute, with sound">
                 <span class="play-cover" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM9.5 7v10l8-5z"/></svg></span>
               </a>
             </figure>

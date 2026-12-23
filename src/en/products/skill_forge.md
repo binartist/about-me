@@ -11,7 +11,7 @@
 <li><span>Code</span>Open source</li>
 </ul>
 
-<figure class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="../icons/video_skill_forge.jpg?v=2" aria-label="Is this skill worth it? Skill Forge, in about a minute, with sound"><source src="https://skillforgecloud.com/video/pitch-voice.mp4" type="video/mp4" /></video><figcaption>One minute, with sound. The numbers and results in it are illustrative.</figcaption></figure>
+<figure class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="../icons/video_skill_forge.jpg?v=3" aria-label="Is this skill worth it? Skill Forge, in about a minute, with sound"><source src="https://skillforgecloud.com/video/pitch-voice-3.mp4" type="video/mp4" /></video><figcaption>One minute, with sound. The numbers and results in it are illustrative.</figcaption></figure>
 
 ## The problem
 
