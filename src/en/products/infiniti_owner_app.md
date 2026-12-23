@@ -1,37 +1,32 @@
-# Gan Ai Bang — Infiniti owner app (China)
+# Gan Ai Bang
 
-**Period:** January 2017–December 2018  
-**Ownership:** Independent contract  
-**Role:** Contract iOS developer — whole app  
+<p class="tagline">The owner app for Infiniti in China.</p>
 
-A native iOS app for Infiniti owners in the China market. Owners sign in, see their vehicle, and reach the premium owner services attached to the brand from the phone rather than through dealer channels. Named 敢爱邦 after Infiniti China's 敢·爱 brand line, and shipped on the China App Store.
+<p class="lead">An iPhone app that brings Infiniti’s premium owner services to drivers in China (敢爱邦). I built the whole app.</p>
 
-## Platform
+<ul class="facts">
+<li><span>My role</span>Contract iOS developer</li>
+<li><span>When</span>January 2017 to December 2018</li>
+<li><span>Type</span>Independent contract</li>
+</ul>
 
-```mermaid
-flowchart LR
-    Owner[Infiniti owner] --> App[Native iOS app<br/>Swift · UIKit]
-    App --> Auth[Sign-in]
-    App --> Vehicle[Vehicle information]
-    App --> Services[Premium owner services]
-    Auth --> API[Brand backend APIs]
-    Vehicle --> API
-    Services --> API
-```
+## What it does
 
-- Native iOS in Swift and UIKit — the full owner-facing surface
-- Sign-in, vehicle information, and premium service access against brand backend APIs
-- Built and released for the China App Store across a two-year product lifecycle
+Owners sign in, see their car and use the brand’s premium services from their phone, instead of going through a dealer.
 
-## Design decision — Swift over Objective-C
+## What I did
 
-The codebase was new, with no Objective-C to interoperate with. Swift's optionals removed a class of nil-related crash that Objective-C's silent nil-messaging hides, and the smaller surface kept the app maintainable as it grew across two years of releases.
+- **Built the whole app,** from the first version to its release on the China App Store.
+- **Kept improving it** over two years of releases.
+- **Connected it** to Infiniti’s own systems.
+- **Chose the technology:** a newer programming language that prevents a common kind of crash and kept the app easy to maintain.
 
-## My contribution
+<details class="technical">
+<summary>Technical details, for engineers</summary>
 
-- Built the whole application, from first build through App Store release and subsequent iterations
-- Owned the owner-facing feature surface and its integration with brand backend services
-- Chose and carried the Swift codebase decision across the product lifecycle
-- Owned the China App Store release path
+- **App:** native iOS in Swift and UIKit, with sign-in, vehicle information and services on the brand’s APIs.
+- **Swift over Objective-C:** the code base was new, and Swift’s optionals removed a class of nil-related crashes.
 
-**Key technologies:** iOS, Swift, UIKit, REST APIs, China App Store distribution
+**Technologies:** iOS, Swift, UIKit, REST APIs, China App Store distribution
+
+</details>

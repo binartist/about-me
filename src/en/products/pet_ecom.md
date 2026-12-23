@@ -1,42 +1,42 @@
-# Mohiguide — Pet Services O2O Platform
+# Mohiguide
 
-**Period:** February 2022–October 2026  
-**Ownership:** Independent contract (commercial)  
-**Role:** Full-stack product engineer  
-**Live:** [mohiguide.com](https://mohiguide.com)  
+<p class="tagline">One platform for pet owners and pet businesses.</p>
 
-Mohiguide is an online-to-offline platform for pet services: content, shops, events, vouchers, commerce, and community. Pet owners and operators share one product across mobile, web, and admin, on a Go services backend.
+<p class="lead">Articles, shops, events, vouchers and community in one place. I built it end to end: the phone app, the website, the staff tools and the services behind them.</p>
 
-## Platform
+<ul class="facts">
+<li><span>My role</span>Full-stack product engineer</li>
+<li><span>When</span>February 2022 to October 2026</li>
+<li><span>Status</span>Live at <a href="https://mohiguide.com">mohiguide.com</a></li>
+<li><span>Type</span>Independent contract</li>
+</ul>
 
-```mermaid
-flowchart LR
-  Mobile[Mobile] --> GW[GraphQL BFF]
-  Web[Web] --> GW
-  Admin[Admin] --> GW
-  GW --> Svc[Go services]
-  Svc --> Data[(MongoDB / Redis)]
-  Svc --> Pay[Payments]
-  Svc --> Cloud[Alibaba Cloud]
-```
+## What it does
 
-- **Mobile** — iOS and Android: content, booking, enrollment, payments  
-- **Web** — SvelteKit customer channel  
-- **Admin** — React operations console (orders, inventory, support)  
-- **Backend** — Go microservices (users, pets, events, vouchers, orders, messaging) behind a GraphQL gateway  
-- **Cloud** — containerized services on Alibaba Cloud (ECS, ApsaraDB for MongoDB, OSS object storage), recently migrated from AWS; CI/CD on GitHub Actions  
+<ul class="tiles">
+<li><strong>For pet owners</strong>Read, book, join events, shop and pay, on a phone or the web.</li>
+<li><strong>For the business</strong>Staff manage orders, stock and customer support in one console.</li>
+</ul>
 
-## My contribution
+## Results
 
-- End-to-end product: mobile, web, admin, and Go APIs  
-- GraphQL gateway so all surfaces share one contract  
-- Cloud delivery and the AWS to Alibaba Cloud migration, Compose-based service stack, GitHub Actions  
-- Payments, messaging, object storage, and content/commerce connectors  
+- **About 3 times more event capacity,** without adding staff.
+- **Extra sales** to people who take part in events.
+- **A repeatable way to release** new versions.
 
-**Key technologies:** Mobile, SvelteKit, React, TypeScript, GraphQL, Go, MongoDB, Redis, Docker, Alibaba Cloud, GitHub Actions, Stripe  
+## What I did
 
-## Outcomes
+- **Built every part of the product,** from the phone app to the services behind it.
+- **Moved it to a new cloud provider,** from Amazon to Alibaba.
+- **Connected payments, messaging and content.**
 
-- About **3×** event capacity without adding headcount  
-- Cross-sell into event participants  
-- Clearer service boundaries and a repeatable release path
+<details class="technical">
+<summary>Technical details, for engineers</summary>
+
+- **Clients:** iOS and Android, a SvelteKit website and a React staff console, all on one GraphQL gateway.
+- **Backend:** Go services for users, pets, events, vouchers, orders and messaging.
+- **Cloud:** containers on Alibaba Cloud, with automated build and release.
+
+**Technologies:** Go, GraphQL, SvelteKit, React, TypeScript, MongoDB, Redis, Docker, Alibaba Cloud, GitHub Actions, Stripe
+
+</details>

@@ -1,33 +1,42 @@
-# AIHub — AI gateway for a white-label AI platform
+# AIHub
 
-**Period:** June 2025–January 2026
-**Ownership:** Independent contract (commercial)
-**Role:** AI engineer (AI gateway) and acting DevOps
+<p class="tagline">The AI behind a platform sold under other brands.</p>
 
-AIHub is a white-label AI platform for businesses, covering AI marketing and education guidance. I built its Python AI gateway: the platform's Java backend calls it for knowledge-base answers and structured AI reports, and it streams answers back to users in real time. I also acted as DevOps for the platform.
+<p class="lead">An AI platform for marketing and education guidance, which other businesses offer under their own names. I built the AI part, and also ran the platform’s hosting and releases.</p>
 
-## Platform
+<ul class="facts">
+<li><span>My role</span>AI engineer and acting DevOps</li>
+<li><span>When</span>June 2025 to January 2026</li>
+<li><span>Type</span>Independent contract</li>
+</ul>
 
-```mermaid
-flowchart LR
-  Apps[Platform backend and web front ends] --> GW[Python AI gateway]
-  GW --> Agent[LangGraph agent: topics and actions]
-  Agent --> Tools[Platform tools]
-  Agent --> KB[(Knowledge base: PostgreSQL and pgvector)]
-  Agent --> LLM[OpenAI Responses API]
-  GW -->|Socket.IO| Clients[Live answer streaming]
-```
+## What the AI part does
 
-- **Agent** — a topic-and-action agent on LangGraph: platform topics declare actions, and the agent decides when to call them and chains retrieval into explanation.
-- **Knowledge base** — document collections with chunking, AI metadata extraction, semantic search with metadata filters, and PDF ingestion, on PostgreSQL with pgvector.
-- **Model layer** — an LLM adapter on the OpenAI Responses API, with reasoning controls and web search.
-- **Streaming** — answers and reasoning steps streamed to the right client over Socket.IO.
-- The platform backend and web front ends were built by others; the gateway is the AI layer they call.
+<ul class="tiles">
+<li><strong>Answers from documents</strong>It finds the answer in a company’s own files.</li>
+<li><strong>Writes reports</strong>Structured reports, written by AI.</li>
+<li><strong>Responds live</strong>People see the answer appear while it is being written.</li>
+<li><strong>Takes the right step</strong>It decides when to look something up or use one of the platform’s tools.</li>
+</ul>
 
-## My contribution
+## What I did
 
-- Designed and built the gateway's agent flow, knowledge base, model layer and real-time streaming.
-- Migrated the agent to LangGraph 1.0, rewrote database access to be async, and added a two-stage Docker build.
-- Acting DevOps for the platform: AWS hosting (EC2, S3, CloudFront, ALB, IAM, CloudWatch), CI/CD pipelines and Docker deployments.
+- **Designed and built the AI part,** from the knowledge base to the live answers.
+- **Upgraded it** to a new version of the software it is built on.
+- **Ran the hosting and releases** for the whole platform.
 
-**Key technologies:** Python, FastAPI, LangGraph, LangChain, OpenAI Responses API, PostgreSQL, pgvector, Socket.IO, Docker, AWS
+## Who did what
+
+Other people built the platform’s main system and its websites. My part is the AI that they call.
+
+<details class="technical">
+<summary>Technical details, for engineers</summary>
+
+- **Agent:** topics and actions on LangGraph, migrated to version 1.0.
+- **Knowledge base:** PostgreSQL with pgvector, AI metadata extraction, semantic search with filters, and PDF intake.
+- **Streaming:** answers and reasoning steps over Socket.IO.
+- **Operations:** AWS (EC2, S3, CloudFront, ALB, IAM, CloudWatch), CI/CD and Docker.
+
+**Technologies:** Python, FastAPI, LangGraph, LangChain, OpenAI Responses API, PostgreSQL, pgvector, Socket.IO, Docker, AWS
+
+</details>

@@ -1,24 +1,36 @@
-# EatEase — Agentic AI for Restaurant Operations
+# EatEase
 
-**Period:** 2024–2025  
-**Ownership:** IBM client delivery  
-**Role:** Senior Application Architect / AI Engineer  
+<p class="tagline">AI help for restaurants.</p>
 
-## Introduction
+<p class="lead">Ordering, tills and management for restaurants, with AI assistants for both guests and staff. I led the design of the system, as part of an IBM team.</p>
 
-An AI-augmented layer on a traditional restaurant operations stack:
+<ul class="facts">
+<li><span>My role</span>Senior Application Architect and AI Engineer</li>
+<li><span>When</span>2024 to 2025</li>
+<li><span>Type</span>IBM client project</li>
+</ul>
 
-- **Customer web ordering:** QR browse, customize, pay on phone  
-- **POS (tablet):** order lifecycle, table/course management, inventory visibility for privileged roles  
-- **Admin console:** menu/inventory, roles, reconciliation, promotions  
-- **Back-office AI assistant:** dish images, multi-language names/descriptions, promo copy, ops report summaries  
-- **Front-office AI assistant:** conversational discovery, dietary filtering, pairing suggestions, structured order placement via chat  
+## What it does
 
-## My contribution
+<ul class="tiles">
+<li><strong>Guests order by phone</strong>Scan a code, choose and pay.</li>
+<li><strong>Guests can ask the AI</strong>For ideas, pairings or dishes that fit a diet, and order in the chat.</li>
+<li><strong>Staff run the floor</strong>Orders, tables, courses and stock on a tablet.</li>
+<li><strong>Staff save time</strong>AI prepares dish pictures, translations, promotions and report summaries.</li>
+</ul>
 
-- Architected front-office assistant with vector-backed semantic search for menu discovery and dietary filtering  
-- Designed back-office assistant for media, multilingual content, and operational summarization  
-- Led platform architecture across web ordering, POS, and admin with a unified BFF/API gateway  
-- Implemented model orchestration connecting assistants with vector DB, media services, and task queues  
+## What I did
 
-**Key technologies:** Node.js, LLM APIs, vector DB, RAG, REST APIs, task queues, cloud-native services, real-time event processing, mobile web
+- **Led the design of the whole system,** across ordering, tills and management.
+- **Designed the guest assistant,** which finds dishes by meaning and by diet.
+- **Designed the staff assistant** for pictures, translations and summaries.
+
+<details class="technical">
+<summary>Technical details, for engineers</summary>
+
+- **Assistants:** semantic search over a vector database, with model orchestration across media services and task queues.
+- **Platform:** one API gateway for web ordering, the tablet till and the admin console.
+
+**Technologies:** Node.js, LLM APIs, vector database, RAG, REST APIs, task queues, mobile web
+
+</details>

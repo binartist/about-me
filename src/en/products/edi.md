@@ -1,51 +1,49 @@
-# MapGenie — AI-Driven Logistics & EDI Automation (Maersk)
+# MapGenie
 
-**Period:** April 2025–June 2026  
-**Ownership:** IBM client delivery  
-**Client:** A.P. Moller - Maersk  
-**Role:** Senior Application Architect / AI Engineer  
+<p class="tagline">Connecting shipping partners faster, with AI.</p>
 
-## Introduction
+<p class="lead">A system for the shipping company Maersk that uses AI to connect new business partners. I designed its AI core and helped build it, as part of an IBM team.</p>
 
-MapGenie is an AI-driven automation platform for processing logistics messages, orchestrating EDI transactions, and accelerating partner onboarding across a global supply chain network. It combines standards-aware parsing, a **RAG-backed knowledge base**, **agentic workflows**, and **human-in-the-loop** review to reduce the time and manual effort of partner-specific integrations—including work against the enterprise **Seeburger** integration platform.
+<ul class="facts">
+<li><span>My role</span>Senior Application Architect and AI Engineer</li>
+<li><span>When</span>April 2025 to June 2026</li>
+<li><span>Client</span>A.P. Moller - Maersk, through IBM</li>
+</ul>
 
-After the **February 2026 go-live**, the MapGenie workflow reduced mapping change effort from roughly **23 hours to about 30 minutes**, increased throughput by about **46×**, and reported **zero AI-generated production incidents** since launch.
+## The problem
 
-## Architecture (logical)
+Every shipping partner sends its orders and documents in its own format. Matching each one to the company’s own standard took skilled people many hours.
 
-```mermaid
-flowchart LR
-  A[Customer Portal] --> B[Ingestion & Normalization]
-  B --> C[Canonical Schema Catalog]
-  C --> D[AI Mapping Engine]
-  B --> D
-  D --> E[SME Collaboration Workspace]
-  D --> F[Transformation & Spec Generator]
-  F --> G[Validation & Test Harness]
-  G --> H[Deployment & Monitoring]
-  C <--> J[(Knowledge Base)]
-  E --> J
-  H --> J
-  J --> D
-```
+## What MapGenie does
 
-### Highlights
+It reads the partner’s format, suggests how each part matches, and explains how sure it is. An expert reviews and approves the result, and each decision helps with the next partner.
 
-- AI mapping of partner formats toward a canonical model  
-- RAG over MIGs / standards / historical mapping decisions  
-- Agentic orchestration for validation, disambiguation, and transformation generation  
-- Security guardrails (prompt-injection defenses, path validation, workspace isolation)  
-- Azure cloud-native delivery: **AKS**, Azure PostgreSQL, Blob, Entra ID, Monitor; **GitHub Actions** CI/CD  
+## Results
 
-## My contribution
+<ul class="tiles">
+<li><strong>23 hours to 30 minutes</strong>The effort to change a partner’s set-up, after the February 2026 launch.</li>
+<li><strong>About 46 times more</strong>The amount of work it can handle.</li>
+<li><strong>No live incidents</strong>None caused by the AI since launch.</li>
+<li><strong>Three award categories</strong>Danish Digital Award: Best in Digital Business Solutions, Best in Innovative Use of Technology, and Best Use Of Data.</li>
+</ul>
 
-- Architected RAG knowledge base and AI mapping engine (LLM-assisted field mapping)  
-- Implemented agentic workflows and SME collaboration (confidence scoring, diff-based approval)  
-- Established AI security guardrails and unified delivery workspace design  
-- Contributed to Azure platform design (AKS, Blob, PostgreSQL, Entra ID, Monitor) and GitHub Actions delivery  
+See the [Danish Digital Award site](https://danishdigitalaward.dk/).
 
-**Key technologies:** Python, FastAPI, React, TypeScript, PostgreSQL, pgvector, LLM APIs, RAG, agentic workflows, Seeburger, EDIFACT/ANSI X12, AKS, Azure Blob, Azure PostgreSQL, Entra ID, Azure Monitor, GitHub Actions  
+## What I did
 
-## Recognition
+- **Designed the AI core:** the part that suggests matches, and the knowledge base it learns from.
+- **Built the review step:** experts see how sure the AI is and what would change, then approve it.
+- **Set the safety rules for the AI,** so that text planted in a document can’t easily mislead it.
+- **Helped put it into service** on the client’s cloud.
 
-MapGenie won three **Danish Digital Award** categories: Best in Digital Business Solutions, Best in Innovative Use of Technology, and Best Use Of Data ([Danish Digital Award site](https://danishdigitalaward.dk/)).
+<details class="technical">
+<summary>Technical details, for engineers</summary>
+
+- **AI:** retrieval over message standards and past mapping decisions, LLM-assisted field mapping, and agentic workflows for validation and transformation.
+- **Review:** confidence scores and approval based on differences.
+- **Security:** defences against prompt injection, path validation and workspace isolation.
+- **Platform:** Azure (AKS, PostgreSQL, Blob, Entra ID, Monitor), working with the Seeburger integration platform.
+
+**Technologies:** Python, FastAPI, React, TypeScript, PostgreSQL, pgvector, LLM APIs, EDIFACT and ANSI X12, Azure, GitHub Actions
+
+</details>

@@ -1,46 +1,40 @@
 # Global e-commerce
 
-**Period:** April 2017–December 2019  
-**Ownership:** IBM client delivery  
-**Client:** Oriflame Cosmetics (global direct selling)  
-**Role:** Mobile Application Architect  
+<p class="tagline">Global services, local experience in China.</p>
 
-## Introduction
+<p class="lead">Oriflame, a global cosmetics company, needed its worldwide systems to work well for customers in China. I led the mobile side of that work.</p>
 
-A global direct-selling cosmetics company operating in China needed to reuse global IT services (identity, product master, order management) while delivering **locally performant**, culturally aligned experiences and **compliant data handling**. The work balanced regional UX and latency with global systems of record.
+<ul class="facts">
+<li><span>My role</span>Mobile Application Architect</li>
+<li><span>When</span>April 2017 to December 2019</li>
+<li><span>Client</span>Oriflame Cosmetics, through IBM</li>
+</ul>
 
-## Architecture (summary)
+## The problem
 
-```mermaid
-flowchart LR
-  subgraph Global Core
-    GlobalIdP[Global Identity]
-    MasterData[Product & Inventory Master]
-    OrderSys[Global Order Management]
-  end
-  subgraph Integration
-    APIHub[API Gateway]
-    Queue[Cross-border Queue]
-    SyncJobs[Sync Jobs]
-  end
-  subgraph China Region
-    BFF[BFF / API Composer]
-    Mobile[Localized Mobile/Web]
-    EdgeCache[Regional CDN / Edge]
-    CatalogCN[In-country Catalog Cache]
-  end
-  Mobile --> BFF
-  BFF --> EdgeCache
-  BFF --> APIHub
-  APIHub --> GlobalIdP
-  APIHub --> MasterData
-  APIHub --> OrderSys
-```
+Customers in China expected a fast app that felt local, and customer data had to follow local rules. The company also wanted to keep one set of worldwide systems for sign-in, products and orders.
 
-## My contribution
+## How we solved it
 
-- Led China-market mobile delivery stream with backend integration and regional constraints  
-- Designed localization and performance patterns (BFF, edge caching, in-country catalog/pricing cache)  
-- Kept global inventory/order systems as sources of truth while meeting local UX and compliance needs  
+<ul class="tiles">
+<li><strong>Fast in China</strong>Product and price information was kept close to local customers.</li>
+<li><strong>One source of truth</strong>Stock and orders stayed in the company’s worldwide systems.</li>
+<li><strong>Local rules respected</strong>Customer data was handled to meet local requirements.</li>
+<li><strong>Made for local habits</strong>The app was adapted for customers in China.</li>
+</ul>
 
-**Key technologies:** mobile/web clients, BFF patterns, regional CDN/edge caching, cross-border integration, enterprise identity and order systems
+## What I did
+
+- **Led the mobile work for China,** including how it connects to the worldwide systems.
+- **Designed how the app stays fast and local** while the main systems stay global.
+
+<details class="technical">
+<summary>Technical details, for engineers</summary>
+
+- **Pattern:** a backend-for-frontend composing global identity, product and order services for the China region.
+- **Performance:** regional CDN and edge caching, with an in-country catalog and price cache.
+- **Integration:** an API gateway, a cross-border queue and sync jobs.
+
+**Technologies:** Mobile and web clients, backend-for-frontend, CDN and edge caching, API gateway, enterprise identity and order systems
+
+</details>

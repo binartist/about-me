@@ -42,18 +42,15 @@ No over-state, miss-state, or under-state relative to those sources — except t
 
 ## Product page shape
 
-Keep it short. Typical order:
+Written for someone in HR who is considering Joe, as easy to read as a landing page. `src/en/products/briefed.md` is the model.
 
-1. `# Name — one-line identity`
-2. Period, ownership, role (bold labels)
-3. One paragraph: what it is
-4. `## Platform` — mermaid + a few bullets
-5. Optional `## How it works` / content pipeline
-6. `## My contribution`
-7. `**Key technologies:**` one line
-8. Optional `## Outcomes` (only sourced numbers)
+1. `# Name`, then a `tagline`, a one- or two-sentence `lead`, and the `facts` list (role, dates, status or client)
+2. The product's video, where it has one
+3. `## The problem`, then what the product does (`tiles`) or its results
+4. `## What I did`, in plain words, and optionally `## What it shows`
+5. A closed `details.technical` section, "Technical details, for engineers", ending with one **Technologies** line
 
-Use mermaid for architecture. Avoid screenshot galleries unless the user asks.
+Everything above the technical section is in business language: no product, protocol or framework names. No diagrams.
 
 ## Catalog card
 

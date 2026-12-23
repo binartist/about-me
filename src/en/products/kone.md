@@ -1,45 +1,42 @@
-# Cloud Migration: IBM Watson IoT to AWS IoT Platform
+# Connected elevator platform
 
-**Period:** January 2020–December 2021  
-**Ownership:** IBM client delivery  
-**Client:** KONE Corporation  
-**Role:** Cloud Native Application Architect / Full-stack Developer  
+<p class="tagline">Moving round-the-clock monitoring to a new cloud.</p>
 
-## Introduction
+<p class="lead">KONE watches elevators and escalators around the world, day and night, to catch faults early. I designed the new cloud platform for that service and led the move to it.</p>
 
-KONE’s 24/7 Connected Services platform monitors elevator and escalator telemetry for predictive maintenance and remote monitoring across a global fleet. The program re-platformed from **IBM Watson IoT** to a **cloud-native AWS IoT** foundation to scale connectivity, telemetry volume, and operational analytics.
+<ul class="facts">
+<li><span>My role</span>Cloud Native Application Architect</li>
+<li><span>When</span>January 2020 to December 2021</li>
+<li><span>Client</span>KONE Corporation, through IBM</li>
+</ul>
 
-## Architecture (summary)
+## The problem
 
-```mermaid
-flowchart LR
-  Devices[Connected elevators and escalators] --> IoTCore[AWS IoT Core]
-  IoTCore --> DeviceMgmt[AWS IoT Device Management]
-  IoTCore --> DataStore[Amazon S3]
-  IoTCore --> Analytics[Analytics and data services]
-  Analytics --> Insights[Predictive maintenance insights]
-```
+The service was growing, with more equipment sending more data. It had to move from IBM’s platform to Amazon’s cloud, and the monitoring had to keep running during the move.
 
-### Ops-heavy focus
+## Results
 
-- Secure device connectivity and high-volume telemetry ingestion  
-- Fleet provisioning and device management  
-- Large-scale telemetry storage and analytics path  
-- **DevOps / CI/CD-based cloud operations** for ongoing platform evolution  
-- Migration with minimal disruption to connected services  
+<ul class="tiles">
+<li><strong>Over 40% fewer</strong>problems reported by customers.</li>
+<li><strong>Over 70%</strong>of equipment faults found proactively.</li>
+<li><strong>About 5 times</strong>more connected equipment supported.</li>
+<li><strong>Nearly 100%</strong>of devices set up successfully.</li>
+</ul>
 
-## My contribution
+## What I did
 
-- Architected the AWS IoT Core replacement for Watson IoT-scale connectivity  
-- Led migration of device connectivity, fleet management, and telemetry pipelines  
-- Established DevOps-based cloud operations and CI/CD for the IoT platform  
-- Coordinated cross-team transition planning for reliability during cutover  
+- **Designed the new platform** that connects the equipment.
+- **Led the move** of the equipment’s connections, its management and its data.
+- **Set up how the team releases and runs it** from day to day.
+- **Coordinated several teams** so that the service stayed reliable during the switch.
 
-**Key technologies:** AWS IoT Core, AWS IoT Device Management, Amazon S3, cloud-native architecture, DevOps/CI/CD, microservices, data analytics  
+<details class="technical">
+<summary>Technical details, for engineers</summary>
 
-## Outcomes
+- **Connectivity:** AWS IoT Core in place of IBM Watson IoT, with AWS IoT Device Management for fleet set-up.
+- **Data:** large-scale telemetry stored in Amazon S3 and passed to analytics for predictive maintenance.
+- **Operations:** DevOps with automated build and release.
 
-- Customer-reported elevator/escalator issues reduced by over **40%** (predictive analytics path)  
-- Near-**100%** device provisioning success  
-- IoT device scalability uplift about **5×** with improved reliability and cost transparency  
-- Proactive identification of more than **70%** of equipment faults
+**Technologies:** AWS IoT Core, AWS IoT Device Management, Amazon S3, microservices, CI/CD, data analytics
+
+</details>

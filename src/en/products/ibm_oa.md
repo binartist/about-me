@@ -1,30 +1,31 @@
-# IBM Enterprise OA — Pre-sales workflow iOS app
+# IBM Enterprise OA
 
-**Period:** January 2015–March 2017  
-**Ownership:** IBM internal delivery  
-**Role:** Senior iOS Developer  
+<p class="tagline">Sales approvals from an iPhone.</p>
 
-A native iOS app that moved IBM pre-sales and office-automation workflow off the desktop. Users sign in, review active items, and complete approvals and updates on iPhone, with business rules remaining on the server.
+<p class="lead">An iPhone app that let IBM staff review and approve pre-sales work away from their desks.</p>
 
-## Platform
+<ul class="facts">
+<li><span>My role</span>Senior iOS Developer</li>
+<li><span>When</span>January 2015 to March 2017</li>
+<li><span>Type</span>IBM internal project</li>
+</ul>
 
-```mermaid
-flowchart LR
-    User[Internal user] --> App[Native iOS app]
-    App --> Auth[Enterprise authentication]
-    App --> API[Workflow API]
-    API --> Services[Workflow services]
-    Services --> Data[Enterprise data]
-```
+## What it does
 
-- Native iOS for day-to-day workflow  
-- Enterprise authentication for internal sessions  
-- Backend-driven task state — not duplicated on the device  
+Staff sign in, see what is waiting for them, and approve or update it on their phone. The business rules stay in IBM’s own systems, so everyone works from the same information.
 
-## My contribution
+## What I did
 
-- Native iOS experience for OA and pre-sales workflow  
-- Enterprise authentication and workflow API integration  
-- Mobile flows that stay consistent with internal systems  
+- **Built the iPhone app** for office and pre-sales work.
+- **Connected it** to IBM’s sign-in and approval systems.
+- **Kept it in step** with the systems people used at their desks.
 
-**Key technologies:** iOS, REST APIs, enterprise authentication
+<details class="technical">
+<summary>Technical details, for engineers</summary>
+
+- **App:** native iOS on a workflow API, with enterprise authentication.
+- **State:** task state stays on the server and is not duplicated on the device.
+
+**Technologies:** iOS, REST APIs, enterprise authentication
+
+</details>
