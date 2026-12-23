@@ -1,8 +1,8 @@
 # Tutored
 
-<p class="tagline">Bring your own material. Speak your language. Learn your way.</p>
+<p class="tagline">Your own words. Your own mistakes. Get tutored.</p>
 
-<p class="lead">A language coach, not just a chatbot. Learners bring what they already study or enjoy, and Pip, the AI coach, turns it into practice. I designed it, built it and run it.</p>
+<p class="lead">A language coach that learns from each person’s own writing and practice. It shows them the mistakes they keep making and turns those into exercises. I designed it, built it and run it.</p>
 
 <ul class="facts">
 <li><span>My role</span>Founder and platform owner</li>
@@ -10,17 +10,21 @@
 <li><span>Status</span>Live at <a href="https://tutored.app">tutored.app</a></li>
 </ul>
 
+<figure class="film"><video controls playsinline preload="none" width="1280" height="720" poster="../icons/video_tutored.jpg" aria-label="What Tutored does, in about a minute, with sound"><source src="https://tutored.app/video/tutored-pitch.mp4" type="video/mp4" /></video><figcaption>One minute, with sound. The learner and her messages are made up.</figcaption></figure>
+
 ## The problem
 
-A general AI chat gives a quick answer, but learning a language needs what comes after it. New words scroll away, mistakes are forgotten, and nobody keeps track.
+Most language courses teach from somebody else’s sentences. People already write plenty of their own, in chats and in practice, and repeat the same few mistakes without noticing. A general AI chat can answer a question, but it doesn’t keep a record of every word and mistake.
 
 ## What Tutored does
 
 <ul class="tiles">
-<li><strong>Uses your own material</strong>Photograph a word list or a textbook page, and it becomes an exercise.</li>
-<li><strong>Explains in your language</strong>Pip answers in the language the learner knows best.</li>
-<li><strong>Offers several ways to practise</strong>Reading aloud, dictation (typed, or on paper with one photo) and translation.</li>
-<li><strong>Remembers</strong>Words are kept in a personal dictionary, and mistakes come back for review.</li>
+<li><strong>Finds the mistakes you repeat</strong>From your practice, and from the AI chats you choose to save. They become exercises made from your own sentences.</li>
+<li><strong>Shows what to work on</strong>A progress page shows where you slip most and what is going well.</li>
+<li><strong>Uses your own material</strong>Photograph a textbook page, and it becomes an exercise.</li>
+<li><strong>Explains in your language</strong>Pip, the AI coach, answers in the language you know best.</li>
+<li><strong>Offers several ways to practise</strong>Reading aloud, dictation (typed, or on paper with one photo), translation and correction.</li>
+<li><strong>Brings back what you missed</strong>Saved words and missed questions return for review.</li>
 </ul>
 
 The app is available in five languages, and learners can practise more than 20.
