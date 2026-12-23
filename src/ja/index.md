@@ -1,6 +1,6 @@
 _最終更新日: <span class="local-time" data-iso="{{ISO_TIMESTAMP}}">{{UPDATED_AT}}</span>_
 
-🔗 [GitHub上のレジュメ](https://binartist.github.io/about-me/ja/index.html)
+🔗 [GitHub上のレジュメ](https://joezhou.briefed.cv/ja/index.html)
 
 ## 職務要約
 

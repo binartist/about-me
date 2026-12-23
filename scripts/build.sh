@@ -232,8 +232,11 @@ if [ -n "${MY_EMAIL:-}" ]; then
     find dist -name "*.html" -type f -exec perl -i -pe 's/\{\{MY_EMAIL\}\}/$ENV{MY_EMAIL}/g' {} +
 fi
 
-# Root redirect to English catalog
-echo '<meta http-equiv="refresh" content="0; url=en/index.html" />' > dist/index.html
+# Root redirect to English catalog. The script keeps a link's ?ref= tag; the meta tag is for no JavaScript.
+cat > dist/index.html <<'EOF'
+<script>location.replace('en/index.html' + location.search + location.hash);</script>
+<noscript><meta http-equiv="refresh" content="0; url=en/index.html" /></noscript>
+EOF
 
 # Secondary indexes (canonical products path)
 generate_index "dist/en/products" "Products"

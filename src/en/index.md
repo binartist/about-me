@@ -1,6 +1,6 @@
 _Last updated: <span class="local-time" data-iso="{{ISO_TIMESTAMP}}">{{UPDATED_AT}}</span>_
 
-_CV on GitHub: https://binartist.github.io/about-me/index.html_
+_CV on GitHub: https://joezhou.briefed.cv/index.html_
 
 ## Professional Summary
 
@@ -74,8 +74,8 @@ Core mobile engineer specializing in cross-platform application frameworks. Focu
 
 _Links_
 
-- (\*1) _https://binartist.github.io/about-me/en/products/edi.html_
-- (\*2) _https://binartist.github.io/about-me/en/products/aihub.html_
-- (\*3) _https://binartist.github.io/about-me/en/products/pet_ecom.html_
-- (\*4) _https://binartist.github.io/about-me/en/products/sketch_forge.html_
-- (\*5) _https://binartist.github.io/about-me/en/products/ibm_oa.html_
+- (\*1) _https://joezhou.briefed.cv/en/products/edi.html_
+- (\*2) _https://joezhou.briefed.cv/en/products/aihub.html_
+- (\*3) _https://joezhou.briefed.cv/en/products/pet_ecom.html_
+- (\*4) _https://joezhou.briefed.cv/en/products/sketch_forge.html_
+- (\*5) _https://joezhou.briefed.cv/en/products/ibm_oa.html_

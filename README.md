@@ -1,7 +1,7 @@
 # about-me (portfolio)
 
 Static portfolio published via **GitHub Pages**:  
-https://binartist.github.io/about-me/
+https://joezhou.briefed.cv/
 
 The English homepage (`src/en/index.html`) is a short narrative profile of Joe Zhou that links to selected product pages inline. Product detail pages live in `src/en/products/*.md`; the build also generates a product index at `en/products/index.html`.
 
@@ -63,4 +63,4 @@ Legacy URLs under `…/projects/` get thin meta-refresh redirects to `…/produc
 
 ## Deploy
 
-`.github/workflows/deploy.yml` runs on push to `main`: it runs `scripts/build.sh` and deploys the built `dist/` to GitHub Pages (`binartist.github.io/about-me/`).
+`.github/workflows/deploy.yml` runs on push to `main`: it runs `scripts/build.sh` and deploys the built `dist/` to GitHub Pages (`joezhou.briefed.cv`, set under Settings > Pages; old `binartist.github.io/about-me/` links forward to it).

@@ -21,5 +21,5 @@ Always use mermaid syntax to create a flowchart that visualizes the architecture
 {{MY_NAME}}
 {{MY_PHONE}}
 {{MY_EMAIL}}
-CV: https://binartist.github.io/about-me/index.html
+CV: https://joezhou.briefed.cv/index.html
 ```
