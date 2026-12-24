@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title">
-  <title id="title">Briefed</title>
-  <path fill="#1A3C5E" fill-rule="evenodd" d="M18 8 H36 L52 24 V49 Q52 56 45 56 H18 Q11 56 11 49 V15 Q11 8 18 8 Z M 19.153 38.94 L 28.153 49.44 A 3.75 3.75 0 0 0 33.797 49.498 L 46.297 35.498 A 3.75 3.75 0 0 0 40.703 30.502 L 28.203 44.502 A 3.75 3.75 0 0 1 33.847 44.56 L 24.847 34.06 A 3.75 3.75 0 0 0 19.153 38.94 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Briefed">
+  <rect width="64" height="64" rx="14" fill="#1A3C5E"/>
+  <path d="M20 9H37L51 23V48Q51 55 44 55H20Q13 55 13 48V16Q13 9 20 9Z" fill="#fff"/>
+  <path d="M22.5 36.5L30.5 45L42.5 31.5" fill="none" stroke="#1A3C5E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
