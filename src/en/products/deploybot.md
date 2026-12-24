@@ -11,7 +11,7 @@
 <li><span>Code</span>Open source</li>
 </ul>
 
-<figure class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="../icons/video_deploybot.jpg?v=2" aria-label="Why let AI release software with Deploybot, in about a minute, with sound"><source src="../videos/deploybot.mp4?v=1" type="video/mp4" /></video><figcaption>One minute, with sound. The screens in it are illustrative.</figcaption></figure>
+<figure class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="../icons/video_deploybot.jpg?v=2" aria-label="Why let AI release software with Deploybot, in about a minute, with sound"><source src="../videos/deploybot.mp4?v=2" type="video/mp4" /></video><figcaption>One minute, with sound. The screens in it are illustrative.</figcaption></figure>
 
 ## The problem
 
@@ -26,7 +26,7 @@ AI assistants already write software, but a person still has to release it. Givi
 <li><strong>Runs only what is allowed</strong>Every server keeps its own list of what may run, and the AI can’t change it.</li>
 </ul>
 
-<figure class="ring"><img src="../icons/card_deploybot.svg?v=3" width="400" height="400" alt="How Deploybot works: an AI assistant asks, Deploybot plans with approved apps only, a person approves, it releases to your servers, and it checks the result with an automatic undo." loading="lazy" /></figure>
+<figure class="ring"><img src="../icons/card_deploybot.svg?v=4" width="400" height="400" alt="How Deploybot works: an AI assistant asks, Deploybot plans with approved apps only, a person approves, it releases to your servers, and it checks the result with an automatic undo." loading="lazy" /></figure>
 
 It suits one person with a server at home, or a small team sharing several. Every change is recorded.
 

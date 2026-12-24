@@ -26,7 +26,7 @@ Teams keep adding guides for their AI assistants, and nobody knows which ones he
 <li><strong>Shares what works</strong>More than 80 public skills, most of them grown from real projects.</li>
 </ul>
 
-<figure class="ring"><img src="../icons/card_skill_forge.svg?v=3" width="400" height="400" alt="How Skill Forge works: capture how your team works, apply it everywhere, evaluate whether it helps, improve it and share it." loading="lazy" /></figure>
+<figure class="ring"><img src="../icons/card_skill_forge.svg?v=4" width="400" height="400" alt="How Skill Forge works: capture how your team works, apply it everywhere, evaluate whether it helps, improve it and share it." loading="lazy" /></figure>
 
 ## What I did
 
