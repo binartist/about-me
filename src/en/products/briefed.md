@@ -10,7 +10,7 @@
 <li><span>Status</span>Live at <a href="https://briefed.cv">briefed.cv</a></li>
 </ul>
 
-<figure class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="../icons/video_briefed.jpg?v=2" aria-label="What Briefed does, in about a minute, with sound"><source src="../videos/briefed.mp4?v=1" type="video/mp4" /></video><figcaption>One minute, with sound. The person, employers and jobs in it are made up.</figcaption></figure>
+<figure class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="../icons/video_briefed.jpg?v=2" aria-label="What Briefed does, in about a minute, with sound"><source src="../videos/briefed.mp4?v=2" type="video/mp4" /></video><figcaption>One minute, with sound. The person, employers and jobs in it are made up.</figcaption></figure>
 
 ## The problem
 
